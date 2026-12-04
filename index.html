@@ -174,12 +174,14 @@ function vib(n){if(opt.vib&&navigator.vibrate)navigator.vibrate(n)}
 function rnd(){const t=W.reduce((a,b)=>a+b),w=Math.random()*t;let r=w;for(let i=0;i<W.length;i++){if((r-=W[i])<0)return i}return 0}
 function canPlace(s,r,c){for(let i=0;i<s.length;i++)for(let j=0;j<s[0].length;j++)if(s[i][j]){const y=r+i,x=c+j;if(y<0||x<0||y>=N||x>=N||grid[y][x]>=0)return false}return true}
 function anyFit(s){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(canPlace(s,r,c))return true;return false}
-function newPieces(){for(let t=0;t<30;t++){const p=[0,1,2].map(()=>({id:rnd(),col:Math.floor(Math.random()*7),used:false}));if(p.some(q=>anyFit(SHAPES[q.id]))||t==29){pieces=p;return}}}
+function ncol(){return mode==='level'?(level<=8?3:4):4}
+function mono(a){return a[0]>=0&&a.every(v=>v===a[0])}
+function newPieces(){for(let t=0;t<30;t++){const p=[0,1,2].map(()=>({id:rnd(),col:Math.floor(Math.random()*ncol()),used:false}));if(p.some(q=>anyFit(SHAPES[q.id]))||t==29){pieces=p;return}}}
 function reviveGame(){revived=true;let cleared=0;for(let r=0;r<N&&cleared<3;r++){}
  for(let r=2;r<5;r++)for(let c=0;c<N;c++)grid[r][c]=-1;newPieces();over=false;$('ov').style.display='none';draw()}
 let mode='endless',level=1,lines=0,goal=null,maxLevel=+LS('maxlv',1),stars=JSON.parse(LS('stars','{}'));
-function levelDef(n){const lines_=n%2===0;const pre=Math.min(16,Math.floor(n*1.1)-1);
- return lines_?{type:'lines',target:4+Math.floor(n*.9),pre,moves:null}:{type:'score',target:120+n*50,pre}}
+function levelDef(n){const lines_=n%2===0;const pre=Math.min(10,Math.floor(n*.6));
+ return lines_?{type:'lines',target:3+Math.floor(n*.35),pre,moves:null}:{type:'score',target:100+n*35,pre}}
 function goalText(){if(mode!=='level')return '';const g=goal;return 'Level '+level+': '+(g.type==='lines'?'clear '+g.target+' lines ('+Math.min(lines,g.target)+'/'+g.target+')':'reach '+g.target+' points ('+Math.min(score,g.target)+'/'+g.target+')')}
 function updGoal(){const el=$('goal');el.style.display=mode==='level'?'block':'none';if(mode!=='level')return;$('gt').textContent=goalText();const v=goal.type==='lines'?lines:score;$('gb').style.width=Math.min(100,v/goal.target*100)+'%'}
 function checkWin(){if(mode!=='level'||over)return false;const v=goal.type==='lines'?lines:score;if(v<goal.target)return false;
@@ -188,8 +190,8 @@ function checkWin(){if(mode!=='level'||over)return false;const v=goal.type==='li
  sfx.perfect();setTimeout(()=>{$('stars').textContent='\u2605'.repeat(st)+'\u2606'.repeat(3-st);$('ws').textContent=score;$('win').style.display='flex'},600);return true}
 function startMode(m,lv){mode=m;level=lv||1;lines=0;goal=m==='level'?levelDef(level):null;reset();
  if(m==='level'&&goal.pre>0){let n=0,tries=0;while(n<goal.pre&&tries<300){tries++;const r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);if(grid[r][c]>=0)continue;
-   grid[r][c]=Math.floor(Math.random()*7);if(grid[r].every(v=>v>=0)||grid.every(rw=>rw[c]>=0)){grid[r][c]=-1;continue}n++}}
- ['menu','lvsel','win','ov','set'].forEach(i=>$(i).style.display='none');updGoal();draw();Ads.banner()}
+   grid[r][c]=Math.floor(Math.random()*ncol());if(mono(grid[r])||mono(grid.map(rw=>rw[c]))){grid[r][c]=-1;continue}n++}}
+ ['menu','lvsel','win','ov','set'].forEach(i=>$(i).style.display='none');updGoal();draw();Ads.banner();say('Fill a row or column with ONE color to clear it')}
 function buildLevels(){const g=$('lvgrid');g.innerHTML='';for(let i=1;i<=30;i++){const b=document.createElement('button');const open=i<=maxLevel;b.className=(i===maxLevel?'cur':'')+(open?'':' lock');
  b.innerHTML=(open?i:'\uD83D\uDD12')+(stars[i]?'<br><small>'+'\u2605'.repeat(stars[i])+'</small>':'');b.onclick=()=>{if(open){sfx.ui();startMode('level',i)}};g.appendChild(b)}}
 function reset(){revived=false;grid=Array.from({length:N},()=>Array(N).fill(-1));score=0;combo=0;over=false;anim=[];drag=null;newPieces();$('sc').textContent=0;$('ov').style.display='none';draw()}
@@ -238,7 +240,7 @@ function place(i,r,c){
  const p=pieces[i],s=SHAPES[p.id];let n=0;
  for(let a=0;a<s.length;a++)for(let b=0;b<s[0].length;b++)if(s[a][b]){grid[r+a][c+b]=p.col;n++}
  p.used=true;let pts=n;
- const rows=[],cols=[];for(let y=0;y<N;y++)if(grid[y].every(v=>v>=0))rows.push(y);for(let x=0;x<N;x++)if(grid.every(rw=>rw[x]>=0))cols.push(x);
+ const rows=[],cols=[];for(let y=0;y<N;y++)if(mono(grid[y]))rows.push(y);for(let x=0;x<N;x++)if(mono(grid.map(rw=>rw[x])))cols.push(x);
  const k=rows.length+cols.length;lines+=k;
  if(k){combo++;const cells=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)cells.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)cells.add(y*N+x)});
   cells.forEach(v=>{const y=Math.floor(v/N),x=v%N;burst(y,x,TH.cols[grid[y][x]]);grid[y][x]=-1});
