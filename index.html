@@ -198,7 +198,7 @@ button,h2,.rib small,.rib b,#acts em,.box b,#mhead b{font-weight:700}
 .logo{font-family:Fredoka,system-ui;font-weight:700}
 #menu{background:radial-gradient(ellipse at 50% 20%,#4a2a9a 0,#1d1042 55%,#0b0624 100%)}
 #menu::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,#0000),radial-gradient(1.5px 1.5px at 82% 12%,#fff9,#0000),radial-gradient(2px 2px at 30% 72%,#ffd166aa,#0000),radial-gradient(1.5px 1.5px at 70% 80%,#fff8,#0000),radial-gradient(2px 2px at 90% 55%,#ffd166aa,#0000),radial-gradient(1.5px 1.5px at 8% 50%,#fff8,#0000),radial-gradient(1.5px 1.5px at 55% 6%,#fff8,#0000)}
-#menu .card{background:transparent;position:relative;overflow:visible}
+#menu .card{background:transparent;border:0;box-shadow:none;position:relative;overflow:visible}
 #menu .mb{position:absolute;width:34px;height:34px;border-radius:10px;opacity:.5;animation:mbf 6s ease-in-out infinite}
 @keyframes mbf{50%{transform:translateY(-12px) rotate(8deg)}}
 #menu .mlogo{font:700 58px/1 Fredoka,system-ui;letter-spacing:2px;margin:6px 0 0;background:linear-gradient(180deg,#fff7c2,#ffc933 55%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #5a2a80;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #2a0f5f) drop-shadow(0 0 14px #ffcf3a77)}
@@ -211,6 +211,28 @@ button,h2,.rib small,.rib b,#acts em,.box b,#mhead b{font-weight:700}
 #menu #m-end{border-radius:18px;font-size:20px;color:#04352b;background:linear-gradient(180deg,#5af0cc,#14cfa9 60%,#0a9b7e);box-shadow:0 4px 0 #06604d,inset 0 2px 0 #fff8}
 #menu #m-set{border-radius:16px;font-size:16px;background:#ffffff1f!important;border:1.5px solid #ffffff44;box-shadow:0 3px 0 #0004}
 #menu button:active{transform:translateY(3px)}#menu .stack button{width:100%}
+
+/* ===== v4.0 design system ===== */
+:root{--bg:#17172f;--panel:#25234a}
+.ov{background:#0009}.card{background:#25234a;border:1.5px solid #ffffff22;border-radius:22px;box-shadow:0 14px 40px #0008}
+.box,#gear{border:1.5px solid #ffffff40;background:linear-gradient(180deg,#5b3fb8dd,#352472ee);box-shadow:0 4px 0 #170c3a,inset 0 1px 0 #ffffff44}
+.rib{border-color:#ffffff66}.med{border-color:#ffd166}
+#goal{border:1.5px solid #ffffff30;background:#1b1a3acc}
+#menu .mb{display:none}
+#menu .mlogo{font-size:50px}
+#menu .tag{margin-bottom:12px}
+#mcard{background:linear-gradient(180deg,#ffffff18,#ffffff08);border:1.5px solid #ffffff2e;border-radius:18px;padding:12px 16px;margin:0 0 16px;text-align:left}
+#mcard .mc1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#mcard .mc1 b{font-size:20px;color:#fff}#mcard .mc1 span{font-size:14px;color:#ffc857}
+#mcard .mc2{height:8px;border-radius:4px;background:#0006;margin:8px 0 6px;overflow:hidden}#mcard .mc2 i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#28d6b0,#ffc857)}
+#mcard small{font-size:12px;color:#b9b6d2}
+#menu .alt2{border-radius:16px;font-size:17px;color:#fff;background:linear-gradient(180deg,#8d6af0,#6842b8);box-shadow:0 4px 0 #3b2478,inset 0 2px 0 #ffffff55}
+#tourbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 10px;background:#171a37;border-bottom:1px solid #ffffff14}
+#tourbar button{width:38px;height:30px;padding:0;border-radius:10px;font-size:22px;line-height:1;background:#6842b8;color:#fff;box-shadow:0 3px 0 #3b2478}
+#tourbar button:disabled{opacity:.35}
+#t-lab{flex:1;text-align:center;font-size:14px;color:#c7bdd8}#t-lab b{color:#fff;font-size:16px}
+#lbc h2{margin:0 0 10px}.lbt{display:flex;gap:6px;margin-bottom:10px}.lbt button{flex:1;padding:8px 4px;font-size:14px;border-radius:12px;background:#ffffff14;color:#c7bdd8;box-shadow:none}.lbt button.on{background:#6842b8;color:#fff}
+.lbl{list-style:none;margin:0 0 6px;padding:0;text-align:left}.lbl li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:#ffffff0d;margin-bottom:5px;font-size:15px}.lbl li i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#3a2600;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}.lbl li span{flex:1}.lbl li b{color:#ffc857}.lbl li.em{justify-content:center;opacity:.7}
+.lbn{font-size:12px;opacity:.6;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -229,12 +251,13 @@ button,h2,.rib small,.rib b,#acts em,.box b,#mhead b{font-weight:700}
 <div id="adban" style="display:none;position:fixed;left:0;right:0;bottom:0;height:50px;z-index:40;background:#2a1a55;border-top:1px solid #ffd16688;color:#ffffffaa;font:12px sans-serif;align-items:center;justify-content:center;letter-spacing:1px">AD PLACEHOLDER (banner, menu and map only)</div>
 <div class="ov" id="daily" style="z-index:70"><div class="card"><h2>Daily reward</h2><p id="dr-t" style="font-size:20px;color:#ffd166;margin:6px 0"></p><p id="dr-d" style="opacity:.8;margin:0 0 10px"></p><div class="stack"><button id="dr-ok">Claim</button></div></div></div>
 <div id="ad"><div style="font-size:22px">Test ad</div><div id="adt" style="font-size:60px;margin:14px">3</div><div style="opacity:.6;font-size:14px">(web preview placeholder)</div></div>
-<div class="ov" id="menu" style="display:flex"><div class="card"><i class="mb" style="left:-6px;top:-70px;background:#f044b5"></i><i class="mb" style="right:-4px;top:-40px;background:#26a9e8;animation-delay:-2s"></i><i class="mb" style="left:6px;bottom:-80px;background:#39ce83;animation-delay:-4s"></i><i class="mb" style="right:10px;bottom:-60px;background:#9255f5;animation-delay:-1s"></i><h2 class="mlogo">BLOCKS</h2><div class="msub"><i style="background:#f044b5"></i><i style="background:#ffc83d"></i><i style="background:#26a9e8"></i><i style="background:#39ce83"></i></div><p class="tag">Puzzle Adventure</p>
- <div class="stack"><button id="m-lv">Levels <span id="m-lvn"></span></button><button id="m-end" class="alt">Endless</button><button id="m-set" style="background:#444;color:#fff">Settings</button></div></div></div>
-<div class="ov" id="lvsel"><div class="card"><div id="mhead"><button id="lv-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><div class="mt"><b>Level Map</b><small id="mprog">0/30 levels</small></div><div id="mstars"></div><div id="mcoins"></div></div><div id="mbar"><i></i></div><div id="chips"></div><div id="wnow"></div><div id="lvgrid"><div id="mapw"><div id="map"></div></div></div><button id="jump" aria-label="Go to current level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M5 21h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Now</button><div id="mtoast"></div></div></div>
+<div class="ov" id="menu" style="display:flex"><div class="card"><i class="mb" style="left:-6px;top:-70px;background:#f044b5"></i><i class="mb" style="right:-4px;top:-40px;background:#26a9e8;animation-delay:-2s"></i><i class="mb" style="left:6px;bottom:-80px;background:#39ce83;animation-delay:-4s"></i><i class="mb" style="right:10px;bottom:-60px;background:#9255f5;animation-delay:-1s"></i><h2 class="mlogo">BLOCKS</h2><div class="msub"><i style="background:#f044b5"></i><i style="background:#ffc83d"></i><i style="background:#26a9e8"></i><i style="background:#39ce83"></i></div><p class="tag">Puzzle Adventure</p><div id="mcard"></div>
+ <div class="stack"><button id="m-lv">Levels <span id="m-lvn"></span></button><button id="m-end" class="alt">Endless</button><button id="m-lb" class="alt2">Leaderboard</button><button id="m-set" style="background:#444;color:#fff">Settings</button></div></div></div>
+<div class="ov" id="lvsel"><div class="card"><div id="mhead"><button id="lv-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><div class="mt"><b>Level Map</b><small id="mprog">0/30 levels</small></div><div id="mstars"></div><div id="mcoins"></div></div><div id="mbar"><i></i></div><div id="tourbar"><button id="t-prev" aria-label="Previous tour">‹</button><span id="t-lab"></span><button id="t-next" aria-label="Next tour">›</button></div><div id="chips"></div><div id="wnow"></div><div id="lvgrid"><div id="mapw"><div id="map"></div></div></div><button id="jump" aria-label="Go to current level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M5 21h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Now</button><div id="mtoast"></div></div></div>
 <div class="ov" id="win"><div class="card"><h2>Level complete!</h2><div id="stars"></div><p>Score: <b id="ws">0</b></p><p id="wcoin" style="color:#ffd166;margin:-6px 0 8px;min-height:1.2em"></p><div class="stack"><button id="w-next" class="alt">Next level</button><button id="w-menu" style="background:#444;color:#fff">Menu</button></div></div></div>
 <div class="ov" id="ov"><div class="card"><h2>Game over</h2><p>Score: <b id="fs">0</b></p><p id="nb" style="color:var(--accent);margin-top:-8px"></p>
  <div class="stack"><button id="revive" class="alt">Watch ad to continue</button><button id="again">Play again</button><button id="tomenu" style="background:#444;color:#fff;font-size:15px;padding:9px 18px">Menu</button><button id="prem" class="pro" style="font-size:15px;padding:9px 18px">Remove ads</button></div></div></div>
+<div class="ov" id="lb"><div class="card" id="lbc"></div></div>
 <div class="ov" id="set"><div class="card"><h2>Settings</h2>
  <div class="row"><span>Sound effects</span><button class="sw" id="t-sfx"></button></div>
  <input class="rng" type="range" min="0" max="100" id="v-sfx">
@@ -443,23 +466,24 @@ let glowOn=false;
 function ncol(){return 7}
 function mono(a){return a.every(v=>v>=0)}
 function cellsOf(id){let n=0;SHAPES[id].forEach(r=>r.forEach(v=>{if(v)n++}));return n}
-function pickId(){if(mode!=='level')return rnd();const d=Math.min(1,(level-1)/29),mx=3+Math.round(d*6);let id=rnd();for(let k=0;k<40&&cellsOf(id)>mx;k++)id=rnd();return id}
+function pickId(){if(mode!=='level')return rnd();const d=Math.min(1,(GL(level)-1)/140),mx=3+Math.round(d*6);let id=rnd();for(let k=0;k<40&&cellsOf(id)>mx;k++)id=rnd();return id}
 function newPieces(){for(let t=0;t<30;t++){const p=[0,1,2].map(()=>({id:pickId(),col:Math.floor(Math.random()*ncol()),used:false}));if(p.some(q=>anyFit(SHAPES[q.id]))||t==29){pieces=p;return}}}
 function reviveGame(){revived=true;let cleared=0;for(let r=0;r<N&&cleared<3;r++){}
  for(let r=2;r<5;r++)for(let c=0;c<N;c++)grid[r][c]=-1;newPieces();over=false;$('ov').style.display='none';draw()}
 let mode='endless',level=1,lines=0,goal=null,maxLevel=Math.max(1,Math.min(31,parseInt(LS('maxlv',1))||1)),stars=(()=>{try{const o=JSON.parse(LS('stars','{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
-function levelDef(n){const d=levelBase(n);if(n%5===0){d.boss=true;d.pre=Math.min(16,d.pre+3);if(d.type==='lines')d.target+=3;else d.target=Math.round(d.target*1.3/5)*5}return d}
-function levelBase(n){const lines_=n%2===0;const pre=n<4?0:Math.min(14,Math.floor((n-3)*.5));
+function levelDef(n){const d=levelBase(GL(n));if(n%5===0){d.boss=true;d.pre=Math.min(16,d.pre+3);if(d.type==='lines')d.target+=3;else d.target=Math.round(d.target*1.3/5)*5}return d}
+function levelBase(n){const lines_=n%2===0;const pre=n<4?0:n>30?Math.min(18,12+Math.floor(n/100)):Math.min(14,Math.floor((n-3)*.5));
+ if(n>30)return lines_?{type:'lines',target:Math.min(30,15+Math.floor((n-30)/40)),pre,moves:null}:{type:'score',target:Math.round(Math.min(9000,1660+(n-30)*12)/5)*5,pre};
  return lines_?{type:'lines',target:2+Math.floor(n*.45),pre,moves:null}:{type:'score',target:Math.round((40+30*n+.8*n*n)/5)*5,pre}}
-function goalText(){if(mode!=='level')return '';const g=goal;return (goal.boss?'BOSS \u00B7 ':'')+worldOf(level).n+' \u00B7 Level '+level+': '+(g.type==='lines'?'clear '+g.target+' lines ('+Math.min(lines,g.target)+'/'+g.target+')':'reach '+g.target+' points ('+Math.min(score,g.target)+'/'+g.target+')')}
+function goalText(){if(mode!=='level')return '';const g=goal;return (goal.boss?'BOSS \u00B7 ':'')+worldOf(level).n+' \u00B7 Level '+GL(level)+': '+(g.type==='lines'?'clear '+g.target+' lines ('+Math.min(lines,g.target)+'/'+g.target+')':'reach '+g.target+' points ('+Math.min(score,g.target)+'/'+g.target+')')}
 const WICON={"Paris": "<path d=\"M12 2l1.1 6-.9 3 2.7 8H17l1 3H6l1-3h2.1l2.7-8-.9-3z\"/><path d=\"M8.5 15h7\" fill=\"none\"/>", "Egypt": "<path d=\"M1.5 20L9.5 5l8 15zM13 20l4.5-8 5 8z\"/>", "Jungle": "<path d=\"M12 21V10\" fill=\"none\"/><path d=\"M12 10C8 10 4 7.500 3 4c4 0 8 1.500 9 6zM12 10c4 0 8-2.500 9-6-4 0-8 1.500-9 6z\"/>", "Ocean": "<path d=\"M2 13c3-4 5 4 8 0s5 4 8 0c2-2 3-2 4-1v8H2z\"/>", "Space": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"3.500\" fill=\"none\" transform=\"rotate(-20 12 12)\"/>", "Japan": "<path d=\"M2.500 5h19M5 8.500h14M7 8.500V21M17 8.500V21M7 14h10\" fill=\"none\"/>"};
 function updGoal(){const el=$('goal');el.style.display=mode==='level'?'block':'none';
- if(mode==='level'){const w=worldOf(level);$('title').innerHTML='<div class="rib"><span class="med"><svg viewBox="0 0 24 24" fill="#ffe27a" stroke="#5a2a00" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">'+(WICON[w.n]||'')+'</svg></span><small>'+w.n+'</small><b>'+(goal.boss?'BOSS ':'Level ')+level+'</b></div>'}else $('title').innerHTML='<span class="logo">BLOCKS</span>';
+ if(mode==='level'){const w=worldOf(level);$('title').innerHTML='<div class="rib"><span class="med"><svg viewBox="0 0 24 24" fill="#ffe27a" stroke="#5a2a00" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">'+(WICON[w.n]||'')+'</svg></span><small>'+w.n+'</small><b>'+(goal.boss?'BOSS ':'Level ')+GL(level)+'</b></div>'}else $('title').innerHTML='<span class="logo">BLOCKS</span>';
  if(mode!=='level')return;const full=goalText();$('gt').textContent=full.includes(': ')?full.split(': ').slice(1).join(': '):full;const v=goal.type==='lines'?lines:score,pc=Math.min(100,v/goal.target*100);$('gb').style.width=pc+'%';el.classList.toggle('done',v>=goal.target);document.querySelectorAll('#gstars span').forEach((x,q)=>x.classList.toggle('on',pc>=(q+1)*33.3))}
 function checkWin(){if(mode!=='level'||over)return false;const v=goal.type==='lines'?lines:score;if(v<goal.target)return false;
  over=true;const st=score>=goal.target*(goal.type==='score'?1.6:2.2)?3:score>=goal.target*(goal.type==='score'?1.25:1.6)?2:1;
  const prev=stars[level]|0,oldMax=maxLevel,gain=st>prev?(prev===0?10+10*st:10*(st-prev)):0;
- stars[level]=Math.max(prev,st);SET('stars',JSON.stringify(stars));if(level>=maxLevel){maxLevel=level+1;SET('maxlv',maxLevel)}
+ stars[level]=Math.max(prev,st);SET(tk('stars'),JSON.stringify(stars));if(level>=maxLevel){maxLevel=level+1;SET(tk('maxlv'),maxLevel)}if(level===30&&maxTour===TOUR&&TOUR<TOURS-1){maxTour=TOUR+1;SET('maxtour',maxTour)}
  if(gain)addCoins(gain);
  SET('pend',JSON.stringify({lv:level,prev:prev,unl:(level>=oldMax&&level<30)?level+1:0,wu:(level>=oldMax&&level%5===0&&level<30)?level/5:-1}));
  $('wcoin').textContent=(gain?'+'+gain+' coins':'')+(level%5===0&&chestState(level)==='ready'?(gain?' \u00B7 ':'')+'Reward chest waiting on the map!':'');
@@ -606,14 +630,14 @@ function nodeEl(i,st,opts){
  b.className='nd st-'+st+(boss?' boss':'');b.dataset.lv=i;
  b.style.cssText='left:'+nodeX(i).toFixed(1)+'px;top:'+nodeY(i)+'px;--n1:'+c[0]+';--n2:'+c[1]+';--n3:'+c[2];
  const sc=Prog.starsOf?0:0,have=stars[i]|0,shown=opts.hideNew?Math.min(have,opts.prev|0):have;
- let h='<span class="nring"></span><span class="nb">'+(st==='lock'?IC.lock+'<em>'+i+'</em>':i)+'</span>';
+ let h='<span class="nring"></span><span class="nb">'+(st==='lock'?IC.lock+'<em>'+GL(i)+'</em>':GL(i))+'</span>';
  if(boss)h+='<i class="crown">'+IC.crown+'</i>';
  if(st==='done')h+='<i class="chk">'+IC.chk+'</i>';
  if(st==='done'||opts.showStars){h+='<span class="strs">';for(let q=1;q<=3;q++)h+='<span class="s'+(q<=shown?' on':'')+'" data-q="'+q+'">'+IC.star(q<=shown)+'</span>';h+='</span>'}
  if(st==='cur')h+='<span class="play">'+IC.play+'PLAY</span>';
  b.innerHTML=h;
  const nm={done:'completed, '+have+' of 3 stars',cur:'current level, tap to play',open:'unlocked, tap to play',lock:'locked'}[st];
- b.setAttribute('aria-label','Level '+i+(boss?' final challenge':'')+', '+nm);
+ b.setAttribute('aria-label','Level '+GL(i)+(boss?' final challenge':'')+', '+nm);
  if(st==='lock')b.setAttribute('aria-disabled','true');
  b.onclick=()=>mapTap(i,b);
  return b;
@@ -621,7 +645,7 @@ function nodeEl(i,st,opts){
 function mapToast(t,sub){const el=$('mtoast');el.innerHTML='<b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'');el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 function mapTap(i,b){
  const st=Prog.state(i);
- if(st==='lock'){sfx.bad();vib(20);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');mapToast('Level '+i+' is locked','Finish level '+(i-1)+' first');return}
+ if(st==='lock'){sfx.bad();vib(20);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');mapToast('Level '+GL(i)+' is locked','Finish level '+GL(i-1)+' first');return}
  sfx.ui();vib(10);b.classList.add('tap');setTimeout(()=>{b.classList.remove('tap');startMode('level',i)},170);
 }
 let mapScale=1,mapRaf=0,mapIO=null;
@@ -629,9 +653,9 @@ function mapView(){const g=$('lvgrid');return{g,h:g.clientHeight,s:mapScale}}
 function mapScrollTo(y,smooth){const {g,h,s}=mapView();const t=Math.max(0,Math.min(g.scrollHeight-h,y*s-h/2));if(smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.scrollTo({top:t,behavior:'smooth'});else g.scrollTop=t}
 function mapHud(){
  const T=Prog.total(),{g,h,s}=mapView();
- $('mprog').textContent=T.done+'/30 levels';$('mcoins').innerHTML=IC2.coin+'<b>'+coins+'</b>';$('mstars').innerHTML=IC.star(true)+'<b>'+T.stars+'</b>/90';$('mbar').firstElementChild.style.width=(T.done/30*100)+'%';
+ $('mprog').textContent='Tour '+(TOUR+1)+' \u00B7 '+T.done+'/30 levels';tourUI();$('mcoins').innerHTML=IC2.coin+'<b>'+coins+'</b>';$('mstars').innerHTML=IC.star(true)+'<b>'+T.stars+'</b>/90';$('mbar').firstElementChild.style.width=(T.done/30*100)+'%';
  const cy=(g.scrollTop+h/2)/s,wk=Math.max(0,Math.min(5,Math.floor((MH-cy)/SH))),W=Prog.world(wk);
- const wn=$('wnow');wn.dataset.w=wk;wn.innerHTML='<b>'+WORLDS[wk].n.toUpperCase()+'</b><span>Levels '+(wk*5+1)+'-'+(wk*5+5)+'</span><span class="pips" aria-label="'+W.done+' of 5 levels done">'+[0,1,2,3,4].map(q=>'<i class="'+(q<W.done?'on':'')+'"></i>').join('')+'</span><span class="ws">'+IC.star(true)+W.stars+'/15</span>';
+ const wn=$('wnow');wn.dataset.w=wk;wn.innerHTML='<b>'+WORLDS[wk].n.toUpperCase()+'</b><span>Levels '+GL(wk*5+1)+'-'+GL(wk*5+5)+'</span><span class="pips" aria-label="'+W.done+' of 5 levels done">'+[0,1,2,3,4].map(q=>'<i class="'+(q<W.done?'on':'')+'"></i>').join('')+'</span><span class="ws">'+IC.star(true)+W.stars+'/15</span>';
  document.querySelectorAll('#chips button').forEach((c,q)=>c.classList.toggle('on',q===wk));
  const f=Prog.frontier()||30,fy=nodeY(f)*s,vis=fy>g.scrollTop+20&&fy<g.scrollTop+h-20;$('jump').classList.toggle('show',!vis);
 }
@@ -687,6 +711,24 @@ window.addEventListener('resize',()=>{if($('lvsel').style.display==='flex'){cons
 // ---- coins, chests, hero ----
 let coins=Math.max(0,parseInt(LS('coins','0'))||0);
 let claimed=(()=>{try{const a=JSON.parse(LS('chests','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}})();
+const TOURS=34;
+let TOUR=Math.max(0,Math.min(TOURS-1,parseInt(LS('tour',0))||0)),maxTour=Math.max(0,Math.min(TOURS-1,parseInt(LS('maxtour',0))||0));if(TOUR>maxTour)TOUR=maxTour;
+const tk=k=>TOUR?k+'_t'+TOUR:k;const GL=n=>TOUR*30+n;
+function loadTour(){maxLevel=Math.max(1,Math.min(31,parseInt(LS(tk('maxlv'),1))||1));try{const o=JSON.parse(LS(tk('stars'),'{}'));stars=o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){stars={}}try{const a=JSON.parse(LS(tk('chests'),'[]'));claimed=Array.isArray(a)?a:[]}catch(e){claimed=[]}}
+function switchTour(t){TOUR=Math.max(0,Math.min(maxTour,t));SET('tour',TOUR);loadTour()}
+if(TOUR>0)loadTour();
+function tourUI(){const l=$('t-lab');if(!l)return;l.innerHTML='<b>Tour '+(TOUR+1)+'</b> of '+TOURS+' \u00B7 levels '+GL(1)+'-'+GL(30);$('t-prev').disabled=TOUR<=0;$('t-next').disabled=TOUR>=maxTour}
+function menuCard(){const w=WORLDS[Math.min(5,Math.floor((Math.min(maxLevel,30)-1)/5))],d=Prog.total().done;const e=$('mcard');if(e)e.innerHTML='<div class="mc1"><b>'+w.n+'</b><span>Level '+GL(Math.min(maxLevel,30))+' \u00B7 Tour '+(TOUR+1)+'</span></div><div class="mc2"><i style="width:'+(d/30*100)+'%"></i></div><small>'+d+'/30 levels in this tour \u00B7 1000+ levels in total</small>'}
+/* local leaderboard (on-device) */
+const lbGet=()=>{try{const o=JSON.parse(LS('lb','{}'));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+function lbAdd(m,sc){if(!(sc>0))return;const o=lbGet(),k=m==='level'?'level':'endless';const a=o[k]||[];a.push({s:sc,n:LS('nick','Player'),l:m==='level'?GL(level):0,d:new Date().toISOString().slice(0,10)});a.sort((x,y)=>y.s-x.s);o[k]=a.slice(0,10);SET('lb',JSON.stringify(o))}
+function lbShow(tab){tab=tab||'endless';const a=(lbGet()[tab]||[]);let h='<h2>Leaderboard</h2><div class="lbt"><button data-t="endless" class="'+(tab==='endless'?'on':'')+'">Endless</button><button data-t="level" class="'+(tab==='level'?'on':'')+'">Levels</button><button data-t="global">Global</button></div>';
+ h+='<ol class="lbl">'+(a.length?a.map((r,i)=>'<li><i>'+(i+1)+'</i><span>'+r.n+(r.l?' \u00B7 L'+r.l:'')+'</span><b>'+r.s+'</b></li>').join(''):'<li class="em">No scores yet. Play a game!</li>')+'</ol><p class="lbn">Saved on this device only.</p><div class="stack"><button id="lb-nick" style="background:#ffffff22;color:#fff;font-size:15px;padding:9px 18px">Name: '+LS('nick','Player')+'</button><button id="lb-x" class="alt">Close</button></div>';
+ $('lbc').innerHTML=h;$('lb').style.display='flex';
+ $('lbc').querySelectorAll('.lbt button').forEach(b=>b.onclick=()=>{sfx.ui();if(b.dataset.t==='global'){$('lbc').innerHTML='<h2>Global ranking</h2><p style="opacity:.85">Worldwide and country rankings need an online score service. It is not connected yet, so there is no global ranking in this version. Your scores are kept on this device.</p><div class="stack"><button id="lb-x" class="alt">Back</button></div>';$('lb-x').onclick=()=>lbShow('endless')}else lbShow(b.dataset.t)});
+ $('lb-nick').onclick=()=>{const v=prompt('Your name (max 12 characters)',LS('nick','Player'));if(v&&v.trim()){SET('nick',v.trim().slice(0,12));lbShow(tab)}};
+ const x=$('lb-x');if(x)x.onclick=()=>{$('lb').style.display='none'}}
+
 const addCoins=n=>{coins+=n;SET('coins',coins)};
 const chestTier=b=>(b/5)%2===1?1:2;
 const chestReward=b=>chestTier(b)*(40+8*Prog.world(b/5-1).stars);
@@ -708,7 +750,7 @@ function chestTap(b,el){
  const st=chestState(b);
  if(st==='lock'){sfx.bad();vib(20);el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');mapToast('Chest locked','Beat boss level '+b+' to open it');return}
  if(st==='open'){sfx.ui();mapToast('Already opened','Reward collected');return}
- const n=chestReward(b);claimed.push(b);SET('chests',JSON.stringify(claimed));addCoins(n);
+ const n=chestReward(b);claimed.push(b);SET(tk('chests'),JSON.stringify(claimed));addCoins(n);
  const nw=chestEl(b,'open');nw.classList.add('opening');el.replaceWith(nw);sfx.perfect();vib([20,30,60]);mapSpark(nw,16,'#ffd166');
  mapToast('+'+n+' coins!',(chestTier(b)===2?'Grand chest':'Reward chest')+' opened');mapHud();
 }
@@ -833,7 +875,7 @@ function place(i,r,c){
  updGoal();if(checkWin())bumpFrame(1);actUI();
  draw();tick();
 }
-function end(){if(over&&mode==='level'&&$('win').style.display==='flex')return;over=true;$('again').textContent=mode==='level'?'Try again':'Play again';sfx.over();$('fs').textContent=score;$('nb').textContent=score>0&&score>=best?'New high score!':'';gamesPlayed++;refreshUI();$('ov').style.display='flex'}
+function end(){if(over&&mode==='level'&&$('win').style.display==='flex')return;over=true;$('again').textContent=mode==='level'?'Try again':'Play again';sfx.over();$('fs').textContent=score;$('nb').textContent=score>0&&score>=best?'New high score!':'';gamesPlayed++;lbAdd(mode,score);refreshUI();$('ov').style.display='flex'}
 function refreshUI(){
  $('revive').style.display=revived?'none':'block';
  $('revive').textContent=premium?'Continue':'Watch ad to continue';
@@ -860,12 +902,13 @@ $('again').onclick=()=>{sfx.ui();restart()};
 $('tomenu').onclick=()=>{sfx.ui();$('ov').style.display='none';openMenu()};
 const DR=[['50 coins',50,0],['75 coins',75,0],['100 coins',100,0],['1 free Hint',0,1],['150 coins',150,0],['40 coins (one Extra Move)',40,0],['300 coins',300,0]];
 function dailyCheck(){if(window.__noDaily)return;const today=new Date().toDateString();const last=LS('dr_day','');if(last===today)return;const y=new Date(Date.now()-864e5).toDateString();let st=+LS('dr_st',0)||0;st=last===y?st+1:1;const d=DR[(st-1)%7];$('dr-t').textContent='Day '+(((st-1)%7)+1)+' of 7: '+d[0];$('dr-d').textContent='Streak: '+st+(st>1?' days':' day')+'. Come back tomorrow for the next reward.';$('daily').style.display='flex';$('dr-ok').onclick=()=>{sfx.ui();SET('dr_day',today);SET('dr_st',st);if(d[1])addCoins(d[1]);if(d[2]){bonusH+=d[2];SET('bonusH',bonusH)}$('daily').style.display='none'}}
-function openMenu(){$('m-lvn').textContent='(Level '+Math.min(maxLevel,30)+')';$('m-end').textContent='Endless'+(best>0?' \u00B7 Best '+best:'');$('menu').style.display='flex';Ads.banner();dailyCheck()}
+function openMenu(){$('m-lvn').textContent='(Level '+GL(Math.min(maxLevel,30))+')';menuCard();$('m-end').textContent='Endless'+(best>0?' \u00B7 Best '+best:'');$('menu').style.display='flex';Ads.banner();dailyCheck()}
+$('t-prev').onclick=()=>{if(TOUR>0){sfx.ui();switchTour(TOUR-1);buildLevels()}};$('t-next').onclick=()=>{if(TOUR<maxTour){sfx.ui();switchTour(TOUR+1);buildLevels()}};$('m-lb').onclick=()=>{sfx.ui();lbShow('endless')};
 $('m-lv').onclick=()=>{sfx.ui();started||(started=true,musicStart());$('menu').style.display='none';$('lvsel').style.display='flex';buildLevels();Ads.banner()};
 $('m-end').onclick=()=>{started||(started=true,musicStart());sfx.ui();startMode('endless')};
 $('m-set').onclick=()=>{started||(started=true,musicStart());sfx.ui();refreshUI();$('set').style.display='flex'};
 $('lv-back').onclick=()=>{sfx.ui();$('lvsel').style.display='none';openMenu()};
-$('w-next').onclick=()=>{sfx.ui();$('win').style.display='none';const go=()=>startMode('level',Math.min(30,level+1));AdPolicy.levelDone(go)};
+$('w-next').onclick=()=>{sfx.ui();$('win').style.display='none';const go=()=>{if(level>=30&&TOUR<maxTour){switchTour(TOUR+1);startMode('level',1)}else startMode('level',Math.min(30,level+1))};AdPolicy.levelDone(go)};
 $('w-menu').onclick=()=>{sfx.ui();$('win').style.display='none';openMenu()};
 $('revive').onclick=()=>{sfx.ui();if(premium)reviveGame();else Ads.rewarded(reviveGame)};
 $('prem').onclick=()=>{sfx.ui();startPurchase()};
