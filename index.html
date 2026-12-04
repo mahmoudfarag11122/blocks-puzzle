@@ -10,7 +10,7 @@
 :root{--bg:#1b1f3b;--panel:#2a2f5a;--text:#fff;--accent:#ffb703}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;transition:background .3s}
-#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(env(safe-area-inset-top),8px) 12px max(env(safe-area-inset-bottom),0px)}
+#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(env(safe-area-inset-top),8px) 6px max(env(safe-area-inset-bottom),0px)}
 #top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 6px;gap:8px}
 .box{background:var(--panel);border-radius:14px;padding:6px 12px;text-align:center;min-width:84px}
 .box small{display:block;font-size:11px;opacity:.7;letter-spacing:.5px;text-transform:uppercase}
@@ -678,8 +678,8 @@ function heroWalk(a,b,ms,done){
 
 function reset(){revived=false;actReset();grid=Array.from({length:N},()=>Array(N).fill(-1));score=0;combo=0;over=false;anim=[];drag=null;newPieces();$('sc').textContent=0;$('ov').style.display='none';draw()}
 function resize(){dpr=window.devicePixelRatio||1;cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*dpr;cv.height=ch*dpr;
- cell=Math.floor(Math.min(cw/(N+.4),(ch-24)/(N+3.2)));bx=(cw-cell*N)/2;trayH=cell*2.7;const slack=Math.max(0,ch-16-cell*N-trayH-12);by=10+slack*.3;trayTop=by+cell*N+12+slack*.2;trayY=trayTop+trayH/2;draw()}
-function pieceLayout(i){const s=SHAPES[pieces[i].id];const m=Math.max(s[0].length,s.length,3);const sw_=(cell*N+8)/3;const sc=Math.min(.95,(sw_-14)/(m*cell),(trayH-16)/(m*cell));const cs=cell*sc;const cx=bx-4+sw_*(i+.5);return{s,cs,cx,w:s[0].length*cs,h:s.length*cs,x:cx-s[0].length*cs/2,y:trayY-s.length*cs/2}}
+ cell=Math.floor(Math.min((cw-16)/N,(ch-26)/(N+2.5+.4)));bx=(cw-cell*N)/2;trayH=cell*2.5;const slack=Math.max(0,ch-16-cell*N-trayH-12);by=10+slack*.3;trayTop=by+cell*N+12+slack*.2;trayY=trayTop+trayH/2;draw()}
+function pieceLayout(i){const s=SHAPES[pieces[i].id];const m=Math.max(s[0].length,s.length,3);const sw_=(cell*N+8)/3;const sc=Math.min(.95,(sw_-14)/(m*cell),(trayH-14)/(m*cell));const cs=cell*sc;const cx=bx-4+sw_*(i+.5);return{s,cs,cx,w:s[0].length*cs,h:s.length*cs,x:cx-s[0].length*cs/2,y:trayY-s.length*cs/2}}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'}
 function block(x,y,s,col,a=1){ctx.globalAlpha=a;const p=s*.03,w=s-2*p,rad=s*.3,lip=s*.09;
