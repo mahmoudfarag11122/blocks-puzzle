@@ -789,7 +789,7 @@ function place(i,r,c){
  if(k){combo++;bumpFrame(.55+.2*k+(combo>1?.12*combo:0));const cells=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)cells.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)cells.add(y*N+x)});
   cells.forEach(v=>{const y=Math.floor(v/N),x=v%N;burst(y,x,TH.cols[grid[y][x]]);grid[y][x]=-1});
   pts+=k*10*k+(combo>1?combo*5:0);
-  sfx.clear(k,combo);vib(k>1?[30,30,60]:30);shake=Math.min(14,4+k*3);pops.push({t:'+'+pts,x:bx+(c+s[0].length/2)*cell,y:by+(r+s.length/2)*cell,life:1});
+  sfx.clear(k,combo);vib(k>1?[20,25,40]:20);shake=Math.min(14,4+k*3);pops.push({t:'+'+pts,x:bx+(c+s[0].length/2)*cell,y:by+(r+s.length/2)*cell,life:1});
   const empty=grid.every(rw=>rw.every(v=>v<0));
   if(empty){pts+=100;sfx.perfect();say('Perfect clear! +100')}
   else if(k>=2||combo>2){explode('Perfect!',true);sfx.big();if(k>=2)say('')}
@@ -823,7 +823,7 @@ cv.addEventListener('pointerdown',e=>{
  for(let i=0;i<3;i++){if(pieces[i].used)continue;const L=pieceLayout(i);
   if(q.x>L.cx-(cell*N)/6&&q.x<L.cx+(cell*N)/6&&q.y>trayTop-cell*.3&&q.y<trayTop+trayH+cell*.3){drag={i,col:pieces[i].col,layout:{s:L.s},x:q.x,y:q.y};cv.setPointerCapture(e.pointerId);sfx.pick();pickFx(i);hint=null;draw();return}}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);drag.x=q.x;drag.y=q.y;draw()});
-cv.addEventListener('pointerup',()=>{if(!drag)return;const d=dropPos();const i=drag.i;const ok=canPlace(drag.layout.s,d.r,d.c);drag=null;if(ok)place(i,d.r,d.c);else{sfx.bad();draw()}});
+cv.addEventListener('pointerup',()=>{if(!drag)return;const d=dropPos();const i=drag.i;const ok=canPlace(drag.layout.s,d.r,d.c);drag=null;if(ok)place(i,d.r,d.c);else{sfx.bad();vib([25,40,25]);draw()}});
 cv.addEventListener('pointercancel',()=>{drag=null;draw()});
 const restart=()=>startMode(mode,level);
 $('again').onclick=()=>{sfx.ui();if(!premium&&gamesPlayed%3===0&&Date.now()-lastAd>45000){lastAd=Date.now();Ads.interstitial(restart)}else restart()};
