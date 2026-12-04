@@ -233,6 +233,57 @@ button,h2,.rib small,.rib b,#acts em,.box b,#mhead b{font-weight:700}
 #lbc h2{margin:0 0 10px}.lbt{display:flex;gap:6px;margin-bottom:10px}.lbt button{flex:1;padding:8px 4px;font-size:14px;border-radius:12px;background:#ffffff14;color:#c7bdd8;box-shadow:none}.lbt button.on{background:#6842b8;color:#fff}
 .lbl{list-style:none;margin:0 0 6px;padding:0;text-align:left}.lbl li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:#ffffff0d;margin-bottom:5px;font-size:15px}.lbl li i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#3a2600;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}.lbl li span{flex:1}.lbl li b{color:#ffc857}.lbl li.em{justify-content:center;opacity:.7}
 .lbn{font-size:12px;opacity:.6;margin:0 0 10px}
+
+/* ===== v4.1 in-game redesign (ChatGPT + Gemini spec, owner choices kept) ===== */
+:root{--ui-gold:#ffd05c;--ui-ok:#12d5a3;--ui-danger:#ff5575;--ui-muted:#b9b5d3}
+/* HUD */
+#top{padding:6px 0 4px;gap:8px}
+.box{background:linear-gradient(180deg,#2a2468ee,#171b40f2);border:1.5px solid #ffffff2b;box-shadow:0 4px 10px #0006,inset 0 1px 0 #ffffff30;border-radius:16px}
+.box small{color:#9ba8d4;font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.box b{font-variant-numeric:tabular-nums}
+#gear{background:linear-gradient(180deg,#2a2468ee,#171b40f2);border:1.5px solid #ffffff2b;box-shadow:0 4px 10px #0006,inset 0 1px 0 #ffffff30;border-radius:50%}
+.rib{background:linear-gradient(180deg,#6f46d8,#3a2488);border:1.5px solid #ffffff55;box-shadow:0 4px 10px #0007,inset 0 1px 0 #ffffff40}
+.rib b{background:linear-gradient(180deg,#ffe58a,#ffbf2f);color:#4a2300}
+.med{border:2px solid #ffd166;box-shadow:0 3px 8px #0007}
+/* goal bar */
+#goal{background:#0c1024b8;border:1.5px solid #ffffff24;border-radius:14px;box-shadow:0 4px 10px #0005}
+#goal .bar{height:10px;border-radius:999px;background:#0a0d22;box-shadow:inset 0 2px 3px #000a;border:1px solid #ffffff18}
+#goal .bar i{border-radius:999px;background:linear-gradient(180deg,#fff6,#fff0 55%),linear-gradient(90deg,#38bdf8,#34d399 65%,#fbbf24);box-shadow:0 0 8px #34d39988;transition:width .45s cubic-bezier(.22,1,.36,1)}
+/* action buttons */
+#acts{gap:10px}
+#acts .ai{width:54px;height:54px;border:1.5px solid #ffffff38;background:radial-gradient(circle at 35% 25%,#7b62d8,#3b2a86 62%,#231a5a);box-shadow:0 5px 0 #0d1229,0 8px 14px #0006,inset 0 2px 0 #ffffff40}
+#acts button:nth-child(2) .ai{background:radial-gradient(circle at 35% 25%,#a784ff,#6842b8 62%,#3d2287)}
+#acts .gold .ai{background:radial-gradient(circle at 35% 25%,#ffe58a,#ffa91f 62%,#d97a00)}
+#acts button:nth-child(4) .ai{background:radial-gradient(circle at 35% 25%,#6ff0d2,#14b894 62%,#0a7d68)}
+#acts .ai svg{width:27px;height:27px}
+#acts button:active .ai{transform:translateY(4px);box-shadow:0 1px 0 #0d1229,0 2px 6px #0006}
+#acts em{background:#0b0f26b3;font-weight:500;font-size:11px;color:#e2e8f0}
+#acts .cnt{background:#ff5575;border:2px solid #fff;min-width:20px;height:20px;line-height:16px}
+/* popups */
+.ov{background:#060a18b8;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ov>.card{background:linear-gradient(180deg,#232c63 0%,#131938 100%);border:1.5px solid #ffffff33;border-radius:24px;box-shadow:0 20px 50px #000a,inset 0 1px 0 #ffffff33;padding:24px 22px;animation:popin .26s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popin{from{opacity:0;transform:scale(.84) translateY(14px)}to{opacity:1;transform:none}}
+#menu>.card,#lvsel>.card{animation:none;box-shadow:none}
+#lvsel>.card{border:0;border-radius:0}
+.ov h2{font-size:26px;margin:0 0 10px;letter-spacing:.5px}
+#win h2{color:#fef08a;text-shadow:0 2px 0 #0007,0 0 18px #fbbf2466}
+#ov h2{color:#fda4af}
+.stack button{min-height:48px;border-radius:14px;font-size:17px}
+.stack button.alt{background:linear-gradient(180deg,#2fe0b6,#10b981 60%,#059669);color:#032e22;box-shadow:0 4px 0 #04624b,inset 0 2px 0 #ffffff66}
+#revive{background:linear-gradient(180deg,#ffd45c,#f59e0b 60%,#d97706)!important;color:#3a1f00!important;box-shadow:0 4px 0 #8a4f00,inset 0 2px 0 #ffffff77!important}
+#again{background:linear-gradient(180deg,#38bdf8,#0ea5e9 60%,#0284c7);color:#04243a;box-shadow:0 4px 0 #075985,inset 0 2px 0 #ffffff66}
+#tomenu,#w-menu{background:#ffffff1c!important;color:#e2e8f0!important;box-shadow:none}
+#prem{background:transparent!important;color:#c4b5fd!important;box-shadow:none;text-decoration:underline;min-height:36px}
+.card p{color:#cbd5e1}.card p b{color:#fff}
+/* map */
+#mhead{background:linear-gradient(180deg,#232c63,#141a3c);box-shadow:0 4px 14px #0008}
+#tourbar{background:#12173a}
+#chips button{border-radius:12px}
+.nd.st-done{background:radial-gradient(circle at 35% 28%,#8ef0c4,#10b981 58%,#047857)!important;border:2.5px solid #d1fae5}
+.nd.st-lock{background:radial-gradient(circle at 35% 28%,#64748b,#334155 60%,#1e293b)!important;border:2px solid #ffffff2e;color:#cbd5e1}
+.nd.st-cur{background:radial-gradient(circle at 35% 28%,#fde68a,#f59e0b 55%,#ea580c)!important;border:3px solid #fff;color:#4a2300;text-shadow:0 1px 0 #fff8}
+.nd.st-cur .nb{text-shadow:0 1px 0 #fff8}
+.nd .chk{background:#10b981}
 </style>
 </head>
 <body>
@@ -800,11 +851,11 @@ function draw(){
   const gl=ctx.createLinearGradient(bx,by,bx,by+W_);gl.addColorStop(0,'#ffffff1c');gl.addColorStop(.5,'#ffffff05');gl.addColorStop(1,'#00000022');ctx.fillStyle=gl;rr(bx-6,by-6,W_+12,W_+12,17);ctx.fill();
   const ang=t_*(.5+2.2*e),cxx=bx+W_/2,cyy=by+W_/2,rad=W_*.75,fg=ctx.createLinearGradient(cxx+Math.cos(ang)*rad,cyy+Math.sin(ang)*rad,cxx-Math.cos(ang)*rad,cyy-Math.sin(ang)*rad);
   fg.addColorStop(0,'#fff6b8');fg.addColorStop(.3,'#ffc933');fg.addColorStop(.55,e>.5?'#fff3a0':'#c98400');fg.addColorStop(.8,'#ffd966');fg.addColorStop(1,'#fff6b8');
-  ctx.save();ctx.shadowColor='#ffc933';ctx.shadowBlur=4+22*e;ctx.lineWidth=4+3*e;ctx.strokeStyle=fg;rr(bx-6,by-6,W_+12,W_+12,17);ctx.stroke();ctx.restore();
+  ctx.save();ctx.fillStyle='#0f142c';ctx.globalAlpha=.30;rr(bx-6,by-6,W_+12,W_+12,17);ctx.fill();ctx.globalAlpha=1;const rim=ctx.createLinearGradient(bx,by,bx+W_,by+W_);rim.addColorStop(0,'#ffffffcc');rim.addColorStop(.5,'#ffd97a');rim.addColorStop(1,'#ffffff99');ctx.shadowColor='#ffd166';ctx.shadowBlur=5+12*e;ctx.lineWidth=2.5+1.5*e;ctx.strokeStyle=rim;rr(bx-6,by-6,W_+12,W_+12,17);ctx.stroke();ctx.restore();
   ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff55';rr(bx-2,by-2,W_+4,W_+4,13);ctx.stroke()}
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const cx0=bx+c*cell+1.5,cy0=by+r*cell+1.5,cs=cell-3;
   ctx.fillStyle='#ffffff0c';rr(cx0,cy0+1.5,cs,cs,cell*.26);ctx.fill();
-  const cg=ctx.createLinearGradient(0,cy0,0,cy0+cs);cg.addColorStop(0,'#07021c');cg.addColorStop(1,'#1a0c3e');ctx.globalAlpha=mode==='level'?.26:.45;ctx.fillStyle=cg;rr(cx0,cy0,cs,cs,cell*.26);ctx.fill();ctx.globalAlpha=1}
+  const cg=ctx.createLinearGradient(0,cy0,0,cy0+cs);cg.addColorStop(0,'#07021c');cg.addColorStop(1,'#1a0c3e');ctx.globalAlpha=mode==='level'?.24:.45;ctx.fillStyle=cg;rr(cx0,cy0,cs,cs,cell*.26);ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle='#ffffff1f';rr(cx0+.5,cy0+.5,cs-1,cs-1,cell*.26);ctx.stroke()}
  glowOn=false;const gt=performance.now()/1000;
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=grid[r][c];if(v<0)continue;const col=TH.cols[v];let nb=0;const x0=bx+c*cell,y0=by+r*cell;
   if(r>0&&grid[r-1][c]===v)nb++;if(r<N-1&&grid[r+1][c]===v)nb++;if(c>0&&grid[r][c-1]===v)nb++;if(c<N-1&&grid[r][c+1]===v)nb++;
