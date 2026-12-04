@@ -203,6 +203,8 @@ button.pro{background:#9b5de5;color:#fff}
  <div id="acts"><button id="a-undo" aria-label="Undo"><span class="ai"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12" transform="translate(0 -4)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="cnt">3</i></span><em>Undo</em></button><button id="a-rot" aria-label="Rotate"><span class="ai"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v5h-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="cnt">3</i></span><em>Rotate</em></button><button id="a-hint" aria-label="Hint"><span class="ai"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0012 3zM10 20h4" fill="#ffe27a" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="cnt">3</i></span><em>Hint</em></button><button id="a-extra" class="gold" aria-label="Extra Move, 40 coins"><span class="ai"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><i class="cnt">40</i></span><em>Extra Move</em></button></div>
 </div>
 <div id="msg"></div><div id="pop"></div>
+<div id="adban" style="display:none;position:fixed;left:0;right:0;bottom:0;height:50px;z-index:40;background:#2a1a55;border-top:1px solid #ffd16688;color:#ffffffaa;font:12px sans-serif;align-items:center;justify-content:center;letter-spacing:1px">AD PLACEHOLDER (banner, menu and map only)</div>
+<div class="ov" id="daily" style="z-index:70"><div class="card"><h2>Daily reward</h2><p id="dr-t" style="font-size:20px;color:#ffd166;margin:6px 0"></p><p id="dr-d" style="opacity:.8;margin:0 0 10px"></p><div class="stack"><button id="dr-ok">Claim</button></div></div></div>
 <div id="ad"><div style="font-size:22px">Test ad</div><div id="adt" style="font-size:60px;margin:14px">3</div><div style="opacity:.6;font-size:14px">(web preview placeholder)</div></div>
 <div class="ov" id="menu" style="display:flex"><div class="card"><h2 style="font-size:34px;letter-spacing:2px">BLOCKS</h2><p style="opacity:.8;margin-top:0">Puzzle</p>
  <div class="stack"><button id="m-lv">Levels <span id="m-lvn"></span></button><button id="m-end" class="alt">Endless</button><button id="m-set" style="background:#444;color:#fff">Settings</button></div></div></div>
@@ -260,8 +262,8 @@ $('bs').textContent=best;
 
 // ===== Monetization layer =====
 const Ads={
- banner(){ if(premium)return; NB?NB.showBanner():0 },
- hideBanner(){ NB&&NB.hideBanner() },
+ banner(){ if(premium)return; if(NB)NB.showBanner();else{const b=$('adban');if(b)b.style.display='flex'} },
+ hideBanner(){ NB&&NB.hideBanner();const b=$('adban');if(b)b.style.display='none' },
  interstitial(cb){ if(premium){cb&&cb();return}
    if(NB){NB.interstitial(cb);return}
    webAd(cb) },
@@ -269,6 +271,11 @@ const Ads={
    webAd(cb) }
 };
 function webAd(cb){const a=$('ad');a.style.display='flex';let t=3;$('adt').textContent=t;const iv=setInterval(()=>{t--;$('adt').textContent=t;if(t<=0){clearInterval(iv);a.style.display='none';cb&&cb()}},1000)}
+// ad policy (placeholder ads only until real AdMob exists)
+const ADTEST=/[?&]adtest=1/.test(location.search);
+const AdPolicy={t0:Date.now(),done:0,since:0,shown:0,last:0,rw:{x:0,h:0},
+ can(){return !premium&&(ADTEST||(Date.now()-this.t0>600000&&Date.now()-this.last>180000))&&maxLevel>5&&this.since>=3&&this.shown<3},
+ levelDone(go){this.done++;this.since++;if(this.can()){this.since=0;this.shown++;this.last=Date.now();Ads.interstitial(go)}else go()}};
 // called after a successful purchase (or restore)
 function buyPremium(){premium=true;SET('premium','1');Ads.hideBanner();refreshUI()}
 window.buyPremium=buyPremium;
@@ -437,7 +444,7 @@ function checkWin(){if(mode!=='level'||over)return false;const v=goal.type==='li
 function startMode(m,lv){mode=m;level=lv||1;lines=0;goal=m==='level'?levelDef(level):null;reset();
  if(m==='level'&&goal.pre>0){let n=0,tries=0;while(n<goal.pre&&tries<300){tries++;const r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);if(grid[r][c]>=0)continue;
    grid[r][c]=Math.floor(Math.random()*ncol());if(mono(grid[r])||mono(grid.map(rw=>rw[c]))){grid[r][c]=-1;continue}n++}}
- ['menu','lvsel','win','ov','set'].forEach(i=>$(i).style.display='none');updGoal();draw();Ads.banner();if(m==='level'&&level<=2)say('Fill a whole row or column to clear it');if(m==='level'&&goal.boss)say('BOSS LEVEL!')}
+ ['menu','lvsel','win','ov','set'].forEach(i=>$(i).style.display='none');updGoal();draw();Ads.hideBanner();if(m==='level'&&level<=2)say('Fill a whole row or column to clear it');if(m==='level'&&goal.boss)say('BOSS LEVEL!')}
 // ===== Level map (data-driven) =====
 const MAPW=360,STEP=112,GAP=230,TOPX=220,SH=5*STEP+GAP,MH=6*SH+TOPX;
 const MWORLD=[
@@ -826,14 +833,16 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);drag.x=q.x;d
 cv.addEventListener('pointerup',()=>{if(!drag)return;const d=dropPos();const i=drag.i;const ok=canPlace(drag.layout.s,d.r,d.c);drag=null;if(ok)place(i,d.r,d.c);else{sfx.bad();vib([25,40,25]);draw()}});
 cv.addEventListener('pointercancel',()=>{drag=null;draw()});
 const restart=()=>startMode(mode,level);
-$('again').onclick=()=>{sfx.ui();if(!premium&&gamesPlayed%3===0&&Date.now()-lastAd>45000){lastAd=Date.now();Ads.interstitial(restart)}else restart()};
+$('again').onclick=()=>{sfx.ui();restart()};
 $('tomenu').onclick=()=>{sfx.ui();$('ov').style.display='none';openMenu()};
-function openMenu(){$('m-lvn').textContent='(Level '+Math.min(maxLevel,30)+')';$('m-end').textContent='Endless'+(best>0?' \u00B7 Best '+best:'');$('menu').style.display='flex'}
-$('m-lv').onclick=()=>{sfx.ui();started||(started=true,musicStart());$('menu').style.display='none';$('lvsel').style.display='flex';buildLevels()};
+const DR=[['50 coins',50,0],['75 coins',75,0],['100 coins',100,0],['1 free Hint',0,1],['150 coins',150,0],['40 coins (one Extra Move)',40,0],['300 coins',300,0]];
+function dailyCheck(){if(window.__noDaily)return;const today=new Date().toDateString();const last=LS('dr_day','');if(last===today)return;const y=new Date(Date.now()-864e5).toDateString();let st=+LS('dr_st',0)||0;st=last===y?st+1:1;const d=DR[(st-1)%7];$('dr-t').textContent='Day '+(((st-1)%7)+1)+' of 7: '+d[0];$('dr-d').textContent='Streak: '+st+(st>1?' days':' day')+'. Come back tomorrow for the next reward.';$('daily').style.display='flex';$('dr-ok').onclick=()=>{sfx.ui();SET('dr_day',today);SET('dr_st',st);if(d[1])addCoins(d[1]);if(d[2]){bonusH+=d[2];SET('bonusH',bonusH)}$('daily').style.display='none'}}
+function openMenu(){$('m-lvn').textContent='(Level '+Math.min(maxLevel,30)+')';$('m-end').textContent='Endless'+(best>0?' \u00B7 Best '+best:'');$('menu').style.display='flex';Ads.banner();dailyCheck()}
+$('m-lv').onclick=()=>{sfx.ui();started||(started=true,musicStart());$('menu').style.display='none';$('lvsel').style.display='flex';buildLevels();Ads.banner()};
 $('m-end').onclick=()=>{started||(started=true,musicStart());sfx.ui();startMode('endless')};
 $('m-set').onclick=()=>{started||(started=true,musicStart());sfx.ui();refreshUI();$('set').style.display='flex'};
 $('lv-back').onclick=()=>{sfx.ui();$('lvsel').style.display='none';openMenu()};
-$('w-next').onclick=()=>{sfx.ui();$('win').style.display='none';const go=()=>startMode('level',Math.min(30,level+1));if(!premium&&level%2===0&&Date.now()-lastAd>45000){lastAd=Date.now();Ads.interstitial(go)}else go()};
+$('w-next').onclick=()=>{sfx.ui();$('win').style.display='none';const go=()=>startMode('level',Math.min(30,level+1));AdPolicy.levelDone(go)};
 $('w-menu').onclick=()=>{sfx.ui();$('win').style.display='none';openMenu()};
 $('revive').onclick=()=>{sfx.ui();if(premium)reviveGame();else Ads.rewarded(reviveGame)};
 $('prem').onclick=()=>{sfx.ui();startPurchase()};
@@ -858,15 +867,16 @@ function bumpFrame(v){fE=Math.min(1,Math.max(fE,v))}
 function actUI(){const m={'a-undo':act.u,'a-rot':act.r,'a-hint':act.h};for(const k in m){const b=$(k);b.querySelector('.cnt').textContent=m[k];b.classList.toggle('off',m[k]<=0)}$('a-undo').classList.toggle('off',act.u<=0||!snaps.length);$('a-extra').classList.toggle('off',coins<40)}
 function actShake(id){const b=$(id);b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');sfx.bad();vib(15)}
 function pushSnap(){snaps.push({g:grid.map(r=>r.slice()),p:pieces.map(q=>({...q})),s:score,l:lines,c:combo});if(snaps.length>1)snaps.shift()}
-function actReset(){act={u:3,r:3,h:3};snaps=[];hint=null;fE=0;actUI()}
+let bonusH=+LS('bonusH',0)||0;
+function actReset(){act={u:3,r:3,h:3+bonusH};if(bonusH){bonusH=0;SET('bonusH',0)}snaps=[];hint=null;fE=0;actUI()}
 $('a-undo').onclick=()=>{if(over||act.u<=0||!snaps.length){actShake('a-undo');return}const z=snaps.pop();grid=z.g;pieces=z.p;score=z.s;lines=z.l;combo=z.c;act.u--;hint=null;$('sc').textContent=score;sfx.ui();updGoal();actUI();draw()};
 $('a-rot').onclick=()=>{if(over||act.r<=0){actShake('a-rot');return}let n=0;
  pieces.forEach(q=>{if(q.used)return;let m=SHAPES[q.id];for(let k=0;k<3;k++){m=m[0].map((_,j)=>m.map(r=>r[j]).reverse());const key=JSON.stringify(m);const id=SHAPES.findIndex(x=>JSON.stringify(x)===key);if(id>=0&&id!==q.id){q.id=id;n++;break}}});
  if(!n){actShake('a-rot');return}act.r--;hint=null;sfx.ui();actUI();draw()};
-$('a-hint').onclick=()=>{if(over||act.h<=0){actShake('a-hint');return}let best=null;
+$('a-hint').onclick=()=>{if(over)return;if(act.h<=0){if(AdPolicy.rw.h<2&&confirm('No hints left. Watch an ad for one more hint?')){Ads.rewarded(()=>{AdPolicy.rw.h++;act.h++;actUI();$('a-hint').onclick()})}else actShake('a-hint');return}let best=null;
  pieces.forEach((q,i)=>{if(q.used)return;const sh=SHAPES[q.id];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(canPlace(sh,r,c)){const g2=grid.map(x=>x.slice());for(let a=0;a<sh.length;a++)for(let b=0;b<sh[0].length;b++)if(sh[a][b])g2[r+a][c+b]=q.col;let k=0;for(let y=0;y<N;y++)if(g2[y].every(v=>v>=0))k++;for(let x=0;x<N;x++)if(g2.every(rw=>rw[x]>=0))k++;const sc=k*10+Math.random();if(!best||sc>best.sc)best={sc,i,r,c}}});
  if(!best){actShake('a-hint');return}act.h--;hint={i:best.i,r:best.r,c:best.c,until:performance.now()+3500};sfx.ui();actUI();draw()};
-$('a-extra').onclick=()=>{if(over)return;if(coins<40){actShake('a-extra');say('Need 40 coins');return}addCoins(-40);newPieces();hint=null;snaps=[];sfx.ui();say('Fresh pieces!');actUI();draw()};
+$('a-extra').onclick=()=>{if(over)return;if(coins<40){if(AdPolicy.rw.x<2&&confirm('Not enough coins. Watch an ad for fresh pieces?')){Ads.rewarded(()=>{AdPolicy.rw.x++;newPieces();hint=null;snaps=[];say('Fresh pieces!');actUI();draw()})}else{actShake('a-extra');say('Need 40 coins')}return}addCoins(-40);newPieces();hint=null;snaps=[];sfx.ui();say('Fresh pieces!');actUI();draw()};
 function pickFx(i){const L=pieceLayout(i);for(let k=0;k<10;k++){const a=k/10*6.283;anim.push({x:L.cx,y:trayY,vx:Math.cos(a)*3,vy:Math.sin(a)*3-1,s:cell*.14,life:.8,col:'#ffd166'})}tick()}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(cv.clientWidth!==cw||cv.clientHeight!==ch)resize()}).observe(cv);
 let lastDraw=0;(function lp(t){requestAnimationFrame(lp);if(document.hidden)return;if(t-lastDraw>(flyActive?16:33)){lastDraw=t;draw()}})(0);
