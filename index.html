@@ -730,9 +730,9 @@ function draw(){
   fg.addColorStop(0,'#fff6b8');fg.addColorStop(.3,'#ffc933');fg.addColorStop(.55,e>.5?'#fff3a0':'#c98400');fg.addColorStop(.8,'#ffd966');fg.addColorStop(1,'#fff6b8');
   ctx.save();ctx.shadowColor='#ffc933';ctx.shadowBlur=4+22*e;ctx.lineWidth=4+3*e;ctx.strokeStyle=fg;rr(bx-6,by-6,W_+12,W_+12,17);ctx.stroke();ctx.restore();
   ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff55';rr(bx-2,by-2,W_+4,W_+4,13);ctx.stroke()}
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){const cx0=bx+c*cell+2,cy0=by+r*cell+2,cs=cell-4;
-  ctx.fillStyle='#ffffff14';rr(cx0,cy0+1.5,cs,cs,cell*.26);ctx.fill();
-  const cg=ctx.createLinearGradient(0,cy0,0,cy0+cs);cg.addColorStop(0,'#07021c');cg.addColorStop(1,'#1a0c3e');ctx.globalAlpha=mode==='level'?.48:.85;ctx.fillStyle=cg;rr(cx0,cy0,cs,cs,cell*.26);ctx.fill();ctx.globalAlpha=1}
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const cx0=bx+c*cell+1.5,cy0=by+r*cell+1.5,cs=cell-3;
+  ctx.fillStyle='#ffffff0c';rr(cx0,cy0+1.5,cs,cs,cell*.26);ctx.fill();
+  const cg=ctx.createLinearGradient(0,cy0,0,cy0+cs);cg.addColorStop(0,'#07021c');cg.addColorStop(1,'#1a0c3e');ctx.globalAlpha=mode==='level'?.26:.45;ctx.fillStyle=cg;rr(cx0,cy0,cs,cs,cell*.26);ctx.fill();ctx.globalAlpha=1}
  glowOn=false;const gt=performance.now()/1000;
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=grid[r][c];if(v<0)continue;const col=TH.cols[v];let nb=0;const x0=bx+c*cell,y0=by+r*cell;
   if(r>0&&grid[r-1][c]===v)nb++;if(r<N-1&&grid[r+1][c]===v)nb++;if(c>0&&grid[r][c-1]===v)nb++;if(c<N-1&&grid[r][c+1]===v)nb++;
