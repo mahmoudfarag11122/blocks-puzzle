@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>يومية الموقع</title>
+<style>
+:root{--p:#0f3d5e;--a:#f2a900;--bg:#f2f5f8;--c:#fff;--t:#16232e;--m:#6b7b88;--l:#dde4ea;--ok:#1f8a4c;--bad:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);padding-bottom:84px}
+header{background:var(--p);color:#fff;padding:14px 16px calc(12px);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}
+header .sub{font-size:12px;opacity:.8}
+.badge{font-size:11px;background:#ffffff22;padding:3px 8px;border-radius:10px}
+main{padding:12px;max-width:640px;margin:auto}
+.card{background:var(--c);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--p);display:flex;justify-content:space-between;align-items:center}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--l);border-radius:10px;background:#fff;color:var(--t)}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--l)}
+.item:last-child{border:0}
+.item .n{flex:1;font-size:15px}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);font-size:20px;color:var(--p);font-weight:700}
+.ctr button.plus{background:var(--p);color:#fff}
+.ctr input{width:56px;text-align:center;padding:8px 2px;font-weight:700}
+.total{display:flex;justify-content:space-between;background:var(--p);color:#fff;border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:700}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-weight:700;font-size:16px;margin-top:8px}
+.btn.s{background:#fff;color:var(--p);border:1px solid var(--p)}
+.btn.a{background:var(--a);color:#1b1b1b}
+.btn.sm{display:inline-block;width:auto;padding:7px 12px;font-size:13px;margin:0}
+.btn.r{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;font:inherit;font-size:12px;color:var(--m)}
+nav button b{display:block;font-size:20px}
+nav button.on{color:var(--p);font-weight:700}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photos div{position:relative}.photos img{width:92px;height:92px;object-fit:cover;border-radius:10px}
+.photos i{position:absolute;top:2px;left:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-style:normal;line-height:22px}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--l)}
+.hist:last-child{border:0}
+.muted{color:var(--m);font-size:13px}
+.empty{text-align:center;color:var(--m);padding:30px 10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#16232e;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9;display:none}
+/* report */
+.rep{background:#fff;padding:18px;border-radius:6px;box-shadow:0 1px 4px #0002;font-size:14px}
+.rep .top{border-bottom:3px solid var(--p);padding-bottom:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end}
+.rep h3{margin:0;color:var(--p);font-size:20px}
+.rep h4{margin:14px 0 6px;color:var(--p);font-size:14px;border-right:4px solid var(--a);padding-right:8px}
+.rep table{width:100%;border-collapse:collapse}
+.rep td,.rep th{border:1px solid var(--l);padding:6px 8px;text-align:right}
+.rep th{background:#eef3f7}
+.rep td.num{text-align:center;width:70px;font-weight:700}
+.rep .meta td{border:0;padding:2px 0}
+.rep .foot{margin-top:18px;display:flex;justify-content:space-between;color:var(--m);font-size:12px}
+.sig{margin-top:22px;display:flex;gap:20px}.sig div{flex:1;border-top:1px solid var(--t);padding-top:4px;text-align:center;font-size:12px}
+.rep .ph{display:flex;flex-wrap:wrap;gap:6px}.rep .ph img{width:48%;border-radius:4px}
+@media print{header,nav,.noprint,.toast{display:none!important}body{background:#fff;padding:0}main{padding:0;max-width:none}.rep{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div style="flex:1"><h1>📋 يومية الموقع</h1><div class="sub" id="hsub"></div></div><span class="badge" id="net"></span></header>
+<main id="app"></main>
+<nav>
+<button data-v="today"><b>✏️</b>اليوم</button>
+<button data-v="report"><b>📄</b>التقرير</button>
+<button data-v="history"><b>🗂️</b>السجل</button>
+<button data-v="settings"><b>⚙️</b>الإعدادات</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const DEF_TRADES=["مشرف","نجار","حداد","بنّاء","مبلّط","دهّان","كهربائي","سباك","فني تكييف","عامل"];
+const DEF_EQUIP=["حفّار","رافعة","خلّاطة خرسانة","مضخة خرسانة","شاحنة","ونش","مولد كهرباء"];
+const WEATHER=["مشمس","غائم","حار جدًا","رطب","غبار","مطر"];
+const KEY="yawmiyya_v1";
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ S=S||{};S.sites=S.sites||[];S.days=S.days||{};S.trades=S.trades||DEF_TRADES.slice();S.equip=S.equip||DEF_EQUIP.slice();S.co=S.co||"";S.by=S.by||"";S.cur=S.cur||"";}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("المساحة ممتلئة. احذف صور قديمة أو احفظ نسخة احتياطية")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2400)}
+const pad=n=>String(n).padStart(2,"0");
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+let view="today",date=todayStr();
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dkey=()=>S.cur+"|"+date;
+function day(){const k=dkey();return S.days[k]=S.days[k]||{labor:{},equip:{},weather:"مشمس",work:"",issues:"",notes:"",photos:[]}}
+function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ar-AE",{weekday:"long",year:"numeric",month:"long",day:"numeric",numberingSystem:"latn"})}
+function sum(o){return Object.values(o||{}).reduce((a,b)=>a+(+b||0),0)}
+function nav(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));render();scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nav(b.dataset.v));
+
+function render(){
+ $("#hsub").textContent=S.cur?S.cur:"أضف موقعًا للبدء";
+ const a=$("#app");
+ if(!S.sites.length&&view!="settings"){a.innerHTML=`<div class="card"><h2>أهلًا بك 👷</h2><p class="muted">أضف اسم الموقع أو المشروع للبدء. كل البيانات محفوظة على جوالك وتعمل بدون إنترنت.</p><label>اسم الموقع / المشروع</label><input id="ns" placeholder="مثال: برج الريم - أبوظبي"><button class="btn" onclick="addSite()">ابدأ</button></div>`;return}
+ ({today:rToday,report:rReport,history:rHist,settings:rSet})[view](a);
+}
+function addSite(){const v=$("#ns").value.trim();if(!v)return toast("اكتب اسم الموقع");if(!S.sites.includes(v))S.sites.push(v);S.cur=v;save();nav("today")}
+function rToday(a){
+ const d=day();
+ const list=(arr,key)=>arr.map((n,i)=>`<div class="item"><span class="n">${esc(n)}</span><div class="ctr"><button onclick="bump('${key}',${i},-1)">−</button><input type="number" inputmode="numeric" min="0" value="${d[key][n]||0}" onchange="setv('${key}',${i},this.value)"><button class="plus" onclick="bump('${key}',${i},1)">+</button></div></div>`).join("");
+ a.innerHTML=`
+ <div class="card"><div class="row"><div><label>الموقع</label><select onchange="S.cur=this.value;save();render()">${S.sites.map(s=>`<option ${s==S.cur?"selected":""}>${esc(s)}</option>`).join("")}</select></div><div><label>التاريخ</label><input type="date" value="${date}" onchange="date=this.value||todayStr();render()"></div></div>
+ <label>الطقس</label><select onchange="day().weather=this.value;save()">${WEATHER.map(w=>`<option ${w==d.weather?"selected":""}>${w}</option>`).join("")}</select></div>
+ <div class="card"><h2>👷 العمالة حسب المهنة</h2>${list(S.trades,"labor")}<div class="total"><span>إجمالي العمالة</span><span id="tl">${sum(d.labor)}</span></div></div>
+ <div class="card"><h2>🚜 المعدات</h2>${list(S.equip,"equip")}<div class="total"><span>إجمالي المعدات</span><span id="te">${sum(d.equip)}</span></div></div>
+ <div class="card"><h2>🧱 الأعمال المنفذة اليوم</h2><textarea placeholder="مثال: صب سقف الدور الثالث، تركيب حديد الأعمدة..." oninput="day().work=this.value;save()">${esc(d.work)}</textarea>
+ <label>⚠️ مشاكل / معوقات</label><textarea oninput="day().issues=this.value;save()">${esc(d.issues)}</textarea>
+ <label>ملاحظات</label><textarea oninput="day().notes=this.value;save()">${esc(d.notes)}</textarea></div>
+ <div class="card"><h2>📷 صور الموقع <span class="muted">${d.photos.length}/6</span></h2>
+ <input type="file" id="pf" accept="image/*" multiple hidden onchange="addPhotos(this.files)"><button class="btn s" onclick="$('#pf').click()">التقط / اختر صورة</button>
+ <div class="photos">${d.photos.map((p,i)=>`<div><img src="${p}"><i onclick="delPhoto(${i})">×</i></div>`).join("")}</div></div>
+ <button class="btn a" onclick="nav('report')">عرض التقرير اليومي 📄</button>`;
+}
+function bump(k,i,dl){const n=(k=="labor"?S.trades:S.equip)[i];const d=day();d[k][n]=Math.max(0,(+d[k][n]||0)+dl);save();if(navigator.vibrate)navigator.vibrate(8);render()}
+function setv(k,i,v){const n=(k=="labor"?S.trades:S.equip)[i];day()[k][n]=Math.max(0,parseInt(v)||0);save();render()}
+function addPhotos(fs){
+ const d=day();[...fs].forEach(f=>{if(d.photos.length>=6)return toast("الحد الأقصى 6 صور لليوم");
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=900,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);d.photos.push(c.toDataURL("image/jpeg",.6));save();render()};im.src=r.result};r.readAsDataURL(f)});
+}
+function delPhoto(i){day().photos.splice(i,1);save();render()}
+
+function reportData(){const d=day();return{d,lab:S.trades.filter(n=>d.labor[n]>0),eq:S.equip.filter(n=>d.equip[n]>0)}}
+function rReport(a){
+ const {d,lab,eq}=reportData();
+ a.innerHTML=`<div class="rep" id="rep">
+ <div class="top"><div><h3>التقرير اليومي للموقع</h3><div class="muted">${esc(S.co)}</div></div><div style="text-align:left" class="muted">${date}</div></div>
+ <table class="meta"><tr><td>المشروع:</td><td><b>${esc(S.cur)}</b></td></tr><tr><td>اليوم:</td><td>${fmtDate(date)}</td></tr><tr><td>الطقس:</td><td>${esc(d.weather)}</td></tr>${S.by?`<tr><td>أعدّه:</td><td>${esc(S.by)}</td></tr>`:""}</table>
+ <h4>العمالة</h4>${lab.length?`<table><tr><th>المهنة</th><th>العدد</th></tr>${lab.map(n=>`<tr><td>${esc(n)}</td><td class="num">${d.labor[n]}</td></tr>`).join("")}<tr><th>الإجمالي</th><th>${sum(d.labor)}</th></tr></table>`:`<div class="muted">لم تُسجَّل عمالة</div>`}
+ <h4>المعدات</h4>${eq.length?`<table><tr><th>المعدة</th><th>العدد</th></tr>${eq.map(n=>`<tr><td>${esc(n)}</td><td class="num">${d.equip[n]}</td></tr>`).join("")}</table>`:`<div class="muted">لا توجد معدات</div>`}
+ <h4>الأعمال المنفذة</h4><div style="white-space:pre-wrap">${esc(d.work)||"-"}</div>
+ ${d.issues?`<h4>المشاكل والمعوقات</h4><div style="white-space:pre-wrap">${esc(d.issues)}</div>`:""}
+ ${d.notes?`<h4>ملاحظات</h4><div style="white-space:pre-wrap">${esc(d.notes)}</div>`:""}
+ ${d.photos.length?`<h4>الصور</h4><div class="ph">${d.photos.map(p=>`<img src="${p}">`).join("")}</div>`:""}
+ <div class="sig"><div>مشرف الموقع</div><div>مهندس الموقع</div></div>
+ <div class="foot"><span>أُنشئ بتطبيق يومية الموقع</span></div></div>
+ <div class="noprint" style="margin-top:12px">
+ <button class="btn" onclick="shareText()">إرسال على واتساب / مشاركة 📤</button>
+ <button class="btn s" onclick="window.print()">حفظ كـ PDF / طباعة 🖨️</button>
+ <button class="btn s" onclick="copyText()">نسخ النص</button></div>`;
+}
+function reportText(){
+ const {d,lab,eq}=reportData();
+ let t=`📋 *التقرير اليومي للموقع*\n`+(S.co?S.co+"\n":"")+`*المشروع:* ${S.cur}\n*التاريخ:* ${fmtDate(date)}\n*الطقس:* ${d.weather}\n`;
+ t+=`\n👷 *العمالة* (الإجمالي ${sum(d.labor)})\n`+(lab.length?lab.map(n=>`- ${n}: ${d.labor[n]}`).join("\n"):"-");
+ if(eq.length)t+=`\n\n🚜 *المعدات*\n`+eq.map(n=>`- ${n}: ${d.equip[n]}`).join("\n");
+ t+=`\n\n🧱 *الأعمال المنفذة*\n${d.work||"-"}`;
+ if(d.issues)t+=`\n\n⚠️ *المعوقات*\n${d.issues}`;
+ if(d.notes)t+=`\n\n📝 *ملاحظات*\n${d.notes}`;
+ if(S.by)t+=`\n\n— ${S.by}`;
+ return t;
+}
+async function shareText(){const t=reportText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name=="AbortError")return}}
+ window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+async function copyText(){try{await navigator.clipboard.writeText(reportText());toast("تم النسخ ✓")}catch(e){toast("تعذّر النسخ")}}
+
+function rHist(a){
+ const ks=Object.keys(S.days).filter(k=>k.split("|")[0]==S.cur).sort().reverse();
+ a.innerHTML=`<div class="card"><h2>🗂️ سجل ${esc(S.cur)}</h2>${ks.length?ks.map(k=>{const dt=k.split("|")[1],x=S.days[k];return `<div class="hist"><div><b>${dt}</b><div class="muted">عمالة ${sum(x.labor)} · معدات ${sum(x.equip)} · صور ${x.photos.length}</div></div><div><button class="btn sm" onclick="date='${dt}';nav('report')">فتح</button> <button class="btn sm s" onclick="date='${dt}';nav('today')">تعديل</button></div></div>`}).join(""):`<div class="empty">لا توجد تقارير بعد</div>`}</div>`;
+}
+function rSet(a){
+ a.innerHTML=`<div class="card"><h2>🏗️ المواقع</h2>${S.sites.map((s,i)=>`<div class="item"><span class="n">${esc(s)}</span><button class="btn sm r" onclick="delSite(${i})">حذف</button></div>`).join("")}
+ <label>موقع جديد</label><div class="row"><input id="ns" placeholder="اسم الموقع"><button class="btn sm" style="flex:0 0 80px" onclick="addSite2()">إضافة</button></div></div>
+ <div class="card"><h2>🧾 بيانات التقرير</h2><label>اسم الشركة (يظهر في التقرير)</label><input value="${esc(S.co)}" oninput="S.co=this.value;save()"><label>اسم المُعِد</label><input value="${esc(S.by)}" oninput="S.by=this.value;save()"></div>
+ <div class="card"><h2>🔧 المهن والمعدات</h2><label>المهن (واحدة في كل سطر)</label><textarea id="tr" style="min-height:130px">${esc(S.trades.join("\n"))}</textarea><label>المعدات (واحدة في كل سطر)</label><textarea id="eqp" style="min-height:110px">${esc(S.equip.join("\n"))}</textarea><button class="btn s" onclick="saveLists()">حفظ القوائم</button></div>
+ <div class="card"><h2>💾 النسخ الاحتياطي</h2><p class="muted">بياناتك على جوالك فقط. احفظ نسخة احتياطية من وقت لآخر.</p><button class="btn s" onclick="exportJ()">تصدير نسخة احتياطية</button><input type="file" id="imp" accept=".json" hidden onchange="importJ(this.files[0])"><button class="btn s" onclick="$('#imp').click()">استيراد نسخة</button></div>
+ <p class="muted" style="text-align:center">يومية الموقع · النسخة التجريبية 1.0</p>`;
+}
+function addSite2(){const v=$("#ns").value.trim();if(!v)return;if(!S.sites.includes(v))S.sites.push(v);S.cur=v;save();render();toast("تمت الإضافة")}
+function delSite(i){if(!confirm("حذف الموقع وكل تقاريره؟"))return;const s=S.sites[i];S.sites.splice(i,1);Object.keys(S.days).forEach(k=>{if(k.split("|")[0]==s)delete S.days[k]});if(S.cur==s)S.cur=S.sites[0]||"";save();render()}
+function saveLists(){const f=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);S.trades=f($("#tr").value);S.equip=f($("#eqp").value);save();toast("تم الحفظ ✓")}
+function exportJ(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="yawmiyya-backup-"+todayStr()+".json";a.click()}
+function importJ(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.sites)throw 0;if(!confirm("سيتم استبدال البيانات الحالية. متابعة؟"))return;S=o;save();render();toast("تم الاستيراد ✓")}catch(e){toast("ملف غير صالح")}};r.readAsText(f)}
+function netb(){$("#net").textContent=navigator.onLine?"متصل":"بدون إنترنت ✓"}
+addEventListener("online",netb);addEventListener("offline",netb);
+load();netb();nav("today");
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
