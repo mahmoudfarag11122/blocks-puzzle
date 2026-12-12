@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d5e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>يومية الموقع — مقاولات</title>
+<style>
+:root{--p:#0f3d5e;--a:#f2a900;--bg:#f2f5f8;--c:#fff;--t:#16232e;--m:#6b7b88;--l:#dde4ea;--ok:#1f8a4c;--bad:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);padding-bottom:84px}
+header{background:var(--p);color:#fff;padding:14px 16px calc(12px);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}
+header .sub{font-size:12px;opacity:.8}
+.badge{font-size:11px;background:#f2a900;color:#1b1b1b;padding:3px 8px;border-radius:10px;font-weight:700}
+main{padding:12px;max-width:640px;margin:auto}
+.card{background:var(--c);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--p);display:flex;justify-content:space-between;align-items:center}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--l);border-radius:10px;background:#fff;color:var(--t)}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--l)}
+.item:last-child{border:0}
+.item .n{flex:1;font-size:15px}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);font-size:20px;color:var(--p);font-weight:700}
+.ctr button.plus{background:var(--p);color:#fff}
+.ctr input{width:56px;text-align:center;padding:8px 2px;font-weight:700}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-weight:700;font-size:16px;margin-top:8px}
+.btn.s{background:#fff;color:var(--p);border:1px solid var(--p)}
+.btn.a{background:var(--a);color:#1b1b1b}
+.btn.sm{display:inline-block;width:auto;padding:7px 12px;font-size:13px;margin:0}
+.btn.r{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;font:inherit;font-size:12px;color:var(--m)}
+nav button b{display:block;font-size:20px}
+nav button.on{color:var(--p);font-weight:700}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.photos div{position:relative}.photos img{width:92px;height:92px;object-fit:cover;border-radius:10px}
+.photos i{position:absolute;top:2px;left:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-style:normal;line-height:22px}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--l)}
+.hist:last-child{border:0}
+.muted{color:var(--m);font-size:13px}
+.empty{text-align:center;color:var(--m);padding:30px 10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#16232e;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9;display:none}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--l);border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--m)}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p);font-weight:700}
+.pill{display:inline-block;background:#eef3f7;border-radius:8px;padding:2px 8px;font-size:12px;color:var(--p);margin:2px}
+.del{border:0;background:none;color:var(--bad);font-size:18px;padding:4px 8px}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid td,table.grid th{border:1px solid var(--l);padding:6px 8px;text-align:right}
+table.grid th{background:#eef3f7}
+table.grid td.num{text-align:center;font-weight:700}
+/* report */
+.rep{background:#fff;padding:18px;border-radius:6px;box-shadow:0 1px 4px #0002;font-size:14px}
+.rep .top{border-bottom:3px solid var(--p);padding-bottom:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end}
+.rep h3{margin:0;color:var(--p);font-size:20px}
+.rep h4{margin:14px 0 6px;color:var(--p);font-size:14px;border-right:4px solid var(--a);padding-right:8px}
+.rep table{width:100%;border-collapse:collapse}
+.rep td,.rep th{border:1px solid var(--l);padding:6px 8px;text-align:right}
+.rep th{background:#eef3f7}
+.rep td.num{text-align:center;font-weight:700}
+.rep .meta td{border:0;padding:2px 0}
+@media print{header,nav,.noprint,.toast{display:none!important}body{background:#fff;padding:0}main{padding:0;max-width:none}.rep{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header><h1>يومية الموقع <span class="sub">— مقاولات</span></h1><span class="badge" id="demoBadge" style="display:none">بيانات تجريبية</span><span class="muted" id="net" style="color:#fff;opacity:.7;font-size:11px"></span></header>
+<main id="app"></main>
+<nav>
+<button data-v="today" class="on"><b>📝</b>اليوم</button>
+<button data-v="mats"><b>🧱</b>المواد</button>
+<button data-v="report"><b>📊</b>التقارير</button>
+<button data-v="hist"><b>🗂️</b>السجل</button>
+<button data-v="set"><b>⚙️</b>الإعدادات</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const DEF_TRADES=["مشرف موقع","حداد","نجار","بنّاء","سقّال","دهّان","كهربائي","سباك","فني تكييف","مبلّط","عامل"];
+const DEF_MATS=[["أسمنت","كيس"],["حديد تسليح","طن"],["خرسانة جاهزة","متر³"],["رمل","متر³"],["زلط","متر³"],["بلوك","ألف"],["طوب أحمر","ألف"],["دهان","جالون"],["سيراميك","متر²"],["كابلات","متر"],["مواسير","متر"],["أخشاب","متر³"]];
+const WEATHER=["مشمس","غائم","حار جدًا","رطب","غبار","مطر"];
+const KEY="yawmiyya2_v1";
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!S||!S.projects){S={v:2,projects:[],cur:"",trades:[...DEF_TRADES],mats:DEF_MATS.map(m=>({name:m[0],unit:m[1]})),days:{},by:"",co:"",demo:false}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("المساحة ممتلئة. احذف صور قديمة أو احفظ نسخة احتياطية")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2400)}
+const pad=n=>String(n).padStart(2,"0");
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function shiftDate(s,n){const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);t.setDate(t.getDate()+n);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
+let view="today",date=todayStr(),repType="day";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dkey=(p,dt)=>p+"|"+dt;
+const dkeyCur=()=>dkey(S.cur,date);
+function day(){const k=dkeyCur();return S.days[k]=S.days[k]||{labor:{},min:[],mout:[],weather:"مشمس",work:"",issues:"",notes:"",photos:[]}}
+function proj(){return S.projects.find(p=>p.id==S.cur)||{name:"",client:""}}
+function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ar-AE",{weekday:"long",year:"numeric",month:"long",day:"numeric",numberingSystem:"latn"})}
+function fmtDateShort(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ar-AE",{month:"short",day:"numeric",numberingSystem:"latn"})}
+function sum(o){return Object.values(o||{}).reduce((a,b)=>a+(+b||0),0)}
+const fmtQ=n=>{n=+n||0;return Number.isInteger(n)?String(n):n.toFixed(1).replace(/\.0$/,"")};
+function nav(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));render();scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nav(b.dataset.v));
+
+/* ===== demo data ===== */
+function makeDemo(){
+ const pid1="p1",pid2="p2";
+ S.projects=[{id:pid1,name:"فيلا سكنية — مدينة خليفة",client:"شركة أفق للتطوير العقاري"},{id:pid2,name:"مبنى مكاتب — شارع السلام",client:"مجموعة الريم القابضة"}];
+ S.cur=pid1;S.by="م. أحمد سامي";S.co="مؤسسة النور للمقاولات";
+ const t0=todayStr();
+ const laborPlan=[[8,6,4,0,2,0,1,1,0,0,6],[8,7,5,0,2,0,1,1,0,0,7],[8,7,5,3,2,0,1,1,0,0,8],[0,7,5,4,0,0,1,1,0,0,9],[0,6,5,4,0,0,1,1,0,0,8],[0,6,4,4,0,0,1,1,0,0,7],[8,6,4,4,2,0,1,1,0,0,6],[8,7,4,4,2,0,1,1,0,0,6],[8,7,4,4,2,0,1,1,0,0,7],[8,6,4,4,2,0,1,1,0,0,8],[0,6,4,4,0,0,1,1,0,0,9],[0,6,5,4,0,0,1,1,0,0,8],[8,6,5,4,2,0,1,1,0,0,7]];
+ const works=["تجهيز الموقع وتسوية الأرض","حفر الأساسات","صب خرسانة الأساسات","بناء القواعد وردم الحفر","تسليح الأعمدة وشداتها النجارة","صب الأعمدة وفك الشدات","بدء مباني الدور الأرضي","استمرار المباني وفتحات الأبواب","مباني الدور الأرضي وتجهيز السقف","تسليح ونجارة سقف الدور الأرضي","صب سقف الدور الأرضي","فك الشدات وبدء مباني الدور الأول","مباني الدور الأول"];
+ const min1=[[["أسمنت",120],["رمل",30]],[],[["حديد تسليح",4.5]],[["خرسانة جاهزة",22],["زلط",8]],[["أسمنت",80]],[],[["بلوك",6]],[],[["أسمنت",90],["رمل",20]],[["حديد تسليح",3]],[["خرسانة جاهزة",18]],[],[["بلوك",5]]];
+ const mout1=[[["أسمنت",18],["رمل",8]],[],[["أسمنت",20]],[["أسمنت",10],["زلط",6],["خرسانة جاهزة",22]],[["حديد تسليح",1.2]],[["أسمنت",14]],[["بلوك",2],["أسمنت",12]],[["بلوك",2],["رمل",6]],[["بلوك",2],["أسمنت",16],["رمل",6]],[["حديد تسليح",1.5],["خرسانة جاهزة",18]],[["أسمنت",10]],[["بلوك",1.5],["أسمنت",14]],[["بلوك",1.5],["رمل",5]]];
+ const laborPlan2=[[6,4,3,0,0,0,1,1,0,0,5],[6,5,3,0,0,0,1,1,0,0,6],[6,5,4,0,0,0,1,1,0,0,7],[6,5,4,0,0,0,1,1,0,0,7],[0,5,4,0,0,0,1,1,0,0,8],[0,5,4,0,0,0,1,1,0,0,8],[6,5,4,0,0,0,1,1,0,0,6]];
+ const works2=["تسليح أعمدة الدور الثاني","شدات نجارة لسقف الدور الثاني","تسليح سقف الدور الثاني","صب سقف الدور الثاني","فك الشدات وتنظيف الموقع","مباني الدور الثالث","مباني الدور الثالث — الجزء الغربي"];
+ const min2=[[["أسمنت",100]],[["حديد تسليح",2.5]],[["أسمنت",60],["رمل",15]],[["خرسانة جاهزة",16]],[],[["بلوك",4]],[["أسمنت",40]]];
+ const mout2=[[["أسمنت",15]],[["حديد تسليح",1]],[["أسمنت",12],["رمل",5]],[["أسمنت",10],["خرسانة جاهزة",16]],[],[["بلوك",1.5],["أسمنت",8]],[["بلوك",1.5]]];
+ const weath=["مشمس","مشمس","رطب","مشمس","غبار","مشمس","مشمس"];
+ const issues1={3:"تأخر مضخة الخرسانة ساعتين",10:"انقطاع الكهرباء صباحًا واعتمدنا على المولد"};
+ const issues2={2:"نقص ٢٠ كيس أسمنت عن الكمية المطلوبة في التوريد"};
+ laborPlan.forEach((row,i)=>{const dt=shiftDate(t0,-(laborPlan.length-1-i));const d=S.days[dkey(pid1,dt)]={labor:{},min:min1[i].map(e=>({name:e[0],qty:e[1]})),mout:mout1[i].map(e=>({name:e[0],qty:e[1]})),weather:weath[i%7],work:works[i],issues:issues1[i]||"",notes:"",photos:[]};S.trades.forEach((t,j)=>{if(row[j])d.labor[t]=row[j]})});
+ laborPlan2.forEach((row,i)=>{const dt=shiftDate(t0,-(laborPlan2.length-1-i));const d=S.days[dkey(pid2,dt)]={labor:{},min:min2[i].map(e=>({name:e[0],qty:e[1]})),mout:mout2[i].map(e=>({name:e[0],qty:e[1]})),weather:weath[i%7],work:works2[i],issues:issues2[i]||"",notes:"",photos:[]};S.trades.forEach((t,j)=>{if(row[j])d.labor[t]=row[j]})});
+ S.demo=true;save();
+}
+
+/* ===== shared render helpers ===== */
+function projSelect(){
+ return `<div class="row"><div><label>المشروع</label><select onchange="S.cur=this.value;save();render()">${S.projects.map(p=>`<option value="${esc(p.id)}" ${p.id==S.cur?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div><div><label>التاريخ</label><input type="date" value="${date}" onchange="date=this.value||todayStr();render()"></div></div>`;
+}
+function matOpts(sel){return S.mats.map(m=>`<option value="${esc(m.name)}" ${m.name==sel?"selected":""}>${esc(m.name)} (${esc(m.unit)})</option>`).join("")}
+function unitOf(n){const m=S.mats.find(m=>m.name==n);return m?m.unit:""}
+function matList(arr,kind){
+ if(!arr.length)return `<div class="muted">لا توجد حركة مسجلة</div>`;
+ return arr.map((e,i)=>`<div class="item"><span class="n">${esc(e.name)} — <b>${fmtQ(e.qty)}</b> ${esc(unitOf(e.name))}</span><button class="del" onclick="delMat('${kind}',${i})">🗑️</button></div>`).join("");
+}
+function periodDays(p,from,to){
+ return Object.keys(S.days).filter(k=>{const [pid,dt]=k.split("|");return pid==p&&dt>=from&&dt<=to}).sort();
+}
+function periodAgg(p,from,to){
+ const agg={lab:{},labTot:0,min:{},mout:{},days:0,works:[],issues:[]};
+ periodDays(p,from,to).forEach(k=>{const d=S.days[k];const dt=k.split("|")[1];agg.days++;
+  Object.entries(d.labor||{}).forEach(([t,n])=>{agg.lab[t]=(agg.lab[t]||0)+(+n||0);agg.labTot+=+n||0});
+  (d.min||[]).forEach(e=>{agg.min[e.name]=(agg.min[e.name]||0)+(+e.qty||0)});
+  (d.mout||[]).forEach(e=>{agg.mout[e.name]=(agg.mout[e.name]||0)+(+e.qty||0)});
+  if(d.work)agg.works.push([dt,d.work]);
+  if(d.issues)agg.issues.push([dt,d.issues])});
+ return agg;
+}
+function stockRows(p,until){
+ const agg=periodAgg(p,"0000-01-01",until||"9999-12-31");
+ const names=[...new Set([...Object.keys(agg.min),...Object.keys(agg.mout)])];
+ return names.map(n=>[n,agg.min[n]||0,agg.mout[n]||0,(agg.min[n]||0)-(agg.mout[n]||0)]);
+}
+
+/* ===== views ===== */
+function render(){
+ const a=$("#app");
+ $("#demoBadge").style.display=S.demo?"inline-block":"none";
+ if(!S.projects.length){rNoProj(a);return}
+ if(!S.cur)S.cur=S.projects[0].id;
+ if(view=="today")rToday(a);else if(view=="mats")rMats(a);else if(view=="report")rReport(a);else if(view=="hist")rHist(a);else rSet(a);
+}
+function rNoProj(a){
+ a.innerHTML=`<div class="card"><h2>🚀 ابدأ أول مشروع</h2>
+ <label>اسم المشروع</label><input id="np" placeholder="مثال: فيلا سكنية — مدينة خليفة">
+ <label>العميل (اختياري)</label><input id="nc" placeholder="اسم العميل أو الشركة المالكة">
+ <button class="btn" onclick="firstProj()">إنشاء المشروع</button>
+ <button class="btn s" onclick="makeDemo();render();toast('تم تحميل بيانات تجريبية ✓')">جرّب ببيانات وهمية</button></div>
+ <div class="card muted">سجّل عمالة ومواد كل يوم من الموبايل، والتطبيق يجهّز لك تقرير يومي وملخص أسبوعي وشهري جاهز للطباعة أو المشاركة.</div>`;
+}
+function firstProj(){const v=$("#np").value.trim();if(!v)return toast("اكتب اسم المشروع");const id="p"+Date.now();S.projects.push({id,name:v,client:$("#nc").value.trim()});S.cur=id;S.demo=false;save();render()}
+
+function rToday(a){
+ const d=day();
+ a.innerHTML=`<div class="card">${projSelect()}
+ <label>الطقس</label><select onchange="day().weather=this.value;save()">${WEATHER.map(w=>`<option ${d.weather==w?"selected":""}>${w}</option>`).join("")}</select></div>
+ <div class="card"><h2>👷 عمالة اليوم <span class="pill">إجمالي ${sum(d.labor)}</span></h2>
+ ${S.trades.map((n,i)=>`<div class="item"><span class="n">${esc(n)}</span><div class="ctr"><button onclick="bump(${i},-1)">−</button><input type="number" inputmode="numeric" min="0" value="${d.labor[n]||0}" onchange="setv(${i},this.value)"><button class="plus" onclick="bump(${i},1)">+</button></div></div>`).join("")}</div>
+ <div class="card"><h2>🏗️ الأعمال المنفذة</h2><textarea placeholder="مثال: صب خرسانة سقف الدور الأرضي، قطاع ب" onchange="day().work=this.value;save()">${esc(d.work)}</textarea>
+ <label>ملاحظات أو معوقات</label><textarea placeholder="مثال: تأخر توريد الخرسانة ساعتين" onchange="day().issues=this.value;save()">${esc(d.issues)}</textarea>
+ <label>ملاحظات إضافية</label><textarea onchange="day().notes=this.value;save()">${esc(d.notes)}</textarea></div>
+ <div class="card"><h2>📷 صور الموقع</h2><input type="file" accept="image/*" multiple onchange="addPhotos(this.files);this.value=''">
+ <div class="photos">${d.photos.map((p,i)=>`<div><img src="${p}"><i onclick="delPhoto(${i})">×</i></div>`).join("")}</div></div>
+ <button class="btn a" onclick="repType='day';nav('report')">عرض التقرير اليومي 📄</button>`;
+}
+function bump(i,dl){const n=S.trades[i];const d=day();d.labor[n]=Math.max(0,(+d.labor[n]||0)+dl);save();if(navigator.vibrate)navigator.vibrate(8);render()}
+function setv(i,v){const n=S.trades[i];day().labor[n]=Math.max(0,parseInt(v)||0);save();render()}
+function addPhotos(fs){
+ const d=day();[...fs].forEach(f=>{if(d.photos.length>=6)return toast("الحد الأقصى 6 صور لليوم");
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=900,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);d.photos.push(c.toDataURL("image/jpeg",.6));save();render()};im.src=r.result};r.readAsDataURL(f)});
+}
+function delPhoto(i){day().photos.splice(i,1);save();render()}
+
+function rMats(a){
+ const d=day();
+ const stock=stockRows(S.cur,date);
+ a.innerHTML=`<div class="card">${projSelect()}</div>
+ <div class="card"><h2>📥 مواد واردة اليوم</h2>
+  <div class="row"><div><label>المادة</label><select id="minN">${matOpts()}</select></div><div><label>الكمية</label><input id="minQ" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+  <button class="btn sm" onclick="addMat('min')">إضافة وارد</button>
+  <div style="margin-top:8px">${matList(d.min,"min")}</div></div>
+ <div class="card"><h2>📤 مواد منصرفة اليوم</h2>
+  <div class="row"><div><label>المادة</label><select id="moutN">${matOpts()}</select></div><div><label>الكمية</label><input id="moutQ" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+  <button class="btn sm" onclick="addMat('mout')">إضافة منصرف</button>
+  <div style="margin-top:8px">${matList(d.mout,"mout")}</div></div>
+ <div class="card"><h2>📦 رصيد المخزون حتى ${fmtDateShort(date)}</h2>
+  ${stock.length?`<table class="grid"><tr><th>المادة</th><th>الوارد</th><th>المنصرف</th><th>الرصيد</th></tr>${stock.map(r=>`<tr><td>${esc(r[0])} (${esc(unitOf(r[0]))})</td><td class="num">${fmtQ(r[1])}</td><td class="num">${fmtQ(r[2])}</td><td class="num" style="color:${r[3]<0?"var(--bad)":"var(--ok)"}">${fmtQ(r[3])}</td></tr>`).join("")}</table>`:`<div class="muted">لا توجد حركة مواد بعد</div>`}</div>`;
+}
+function addMat(kind){const n=$("#"+kind+"N").value;const q=parseFloat($("#"+kind+"Q").value);if(!q||q<=0)return toast("اكتب الكمية");day()[kind].push({name:n,qty:q});save();render();toast("تمت الإضافة ✓")}
+function delMat(kind,i){day()[kind].splice(i,1);save();render()}
+
+/* ===== reports ===== */
+function rReport(a){
+ a.innerHTML=`<div class="card noprint">${projSelect()}
+ <label>نوع التقرير</label>
+ <div class="tabs"><button class="${repType=="day"?"on":""}" onclick="repType='day';render()">يومي</button><button class="${repType=="week"?"on":""}" onclick="repType='week';render()">أسبوعي</button><button class="${repType=="month"?"on":""}" onclick="repType='month';render()">شهري</button></div>
+ <div class="row"><button class="btn sm s" onclick="print()">🖨️ طباعة / PDF</button><button class="btn sm s" onclick="shareText()">📤 مشاركة</button><button class="btn sm s" onclick="copyText()">📋 نسخ</button></div></div>
+ <div id="rep"></div>`;
+ $("#rep").innerHTML=repType=="day"?repDayHTML():repType=="week"?repWeekHTML():repMonthHTML();
+}
+function repTop(title,period){
+ const p=proj();
+ return `<div class="top"><div><h3>${title}</h3><div class="muted">${S.co?esc(S.co):""}</div></div><div style="text-align:left" class="muted">📋</div></div>
+ <table class="meta"><tr><td>المشروع:</td><td><b>${esc(p.name)}</b></td></tr>${p.client?`<tr><td>العميل:</td><td>${esc(p.client)}</td></tr>`:""}<tr><td>الفترة:</td><td>${period}</td></tr>${S.by?`<tr><td>أعدّه:</td><td>${esc(S.by)}</td></tr>`:""}</table>`;
+}
+function labTable(lab,tot){
+ const ks=Object.keys(lab).filter(n=>lab[n]>0);
+ if(!ks.length)return `<div class="muted">لم تُسجَّل عمالة</div>`;
+ return `<table><tr><th>المهنة</th><th>${tot?"إجمالي (عامل × يوم)":"العدد"}</th></tr>${ks.map(n=>`<tr><td>${esc(n)}</td><td class="num">${lab[n]}</td></tr>`).join("")}<tr><th>الإجمالي</th><th>${tot||sum(lab)}</th></tr></table>`;
+}
+function matTable(obj,title){
+ const ks=Object.keys(obj||{}).filter(n=>obj[n]>0);
+ if(!ks.length)return "";
+ return `<h4>${title}</h4><table><tr><th>المادة</th><th>الكمية</th></tr>${ks.map(n=>`<tr><td>${esc(n)}</td><td class="num">${fmtQ(obj[n])} ${esc(unitOf(n))}</td></tr>`).join("")}</table>`;
+}
+function repDayHTML(){
+ const d=day();
+ const min={},mout={};(d.min||[]).forEach(e=>min[e.name]=(min[e.name]||0)+(+e.qty||0));(d.mout||[]).forEach(e=>mout[e.name]=(mout[e.name]||0)+(+e.qty||0));
+ return `<div class="rep">${repTop("التقرير اليومي",fmtDate(date))}
+ <h4>الطقس</h4><div>${esc(d.weather)}</div>
+ <h4>العمالة</h4>${labTable(d.labor)}
+ ${matTable(min,"المواد الواردة")||`<h4>المواد الواردة</h4><div class="muted">لا يوجد وارد</div>`}
+ ${matTable(mout,"المواد المنصرفة")}
+ <h4>الأعمال المنفذة</h4><div>${esc(d.work)||'<span class="muted">—</span>'}</div>
+ ${d.issues?`<h4>ملاحظات / معوقات</h4><div>${esc(d.issues)}</div>`:""}
+ ${d.notes?`<h4>ملاحظات إضافية</h4><div>${esc(d.notes)}</div>`:""}
+ ${d.photos.length?`<h4>صور (${d.photos.length})</h4><div class="photos">${d.photos.map(p=>`<div><img src="${p}"></div>`).join("")}</div>`:""}
+ <div class="muted" style="margin-top:12px;font-size:12px">أُصدر من تطبيق يومية الموقع</div></div>`;
+}
+function repWeekHTML(){
+ const from=shiftDate(date,-6),to=date;
+ const agg=periodAgg(S.cur,from,to);
+ const stock=stockRows(S.cur,to);
+ return `<div class="rep">${repTop("الملخص الأسبوعي",fmtDateShort(from)+" — "+fmtDate(to))}
+ <div class="muted">أيام مسجلة: ${agg.days} من 7 · إجمالي العمالة: ${agg.labTot} (عامل × يوم)</div>
+ <h4>العمالة خلال الأسبوع</h4>${labTable(agg.lab,agg.labTot)}
+ ${matTable(agg.min,"المواد الواردة خلال الأسبوع")}
+ ${matTable(agg.mout,"المواد المنصرفة خلال الأسبوع")}
+ ${stock.length?`<h4>رصيد المخزون في نهاية الأسبوع</h4><table><tr><th>المادة</th><th>الرصيد</th></tr>${stock.map(r=>`<tr><td>${esc(r[0])}</td><td class="num" style="color:${r[3]<0?"var(--bad)":"inherit"}">${fmtQ(r[3])} ${esc(unitOf(r[0]))}</td></tr>`).join("")}</table>`:""}
+ <h4>الأعمال المنفذة يومًا بيوم</h4>${agg.works.length?`<table><tr><th>اليوم</th><th>الأعمال</th></tr>${agg.works.map(w=>`<tr><td style="white-space:nowrap">${fmtDateShort(w[0])}</td><td>${esc(w[1])}</td></tr>`).join("")}</table>`:`<div class="muted">—</div>`}
+ ${agg.issues.length?`<h4>ملاحظات ومعوقات</h4><table><tr><th>اليوم</th><th>الملاحظة</th></tr>${agg.issues.map(w=>`<tr><td style="white-space:nowrap">${fmtDateShort(w[0])}</td><td>${esc(w[1])}</td></tr>`).join("")}</table>`:""}
+ <div class="muted" style="margin-top:12px;font-size:12px">أُصدر من تطبيق يومية الموقع</div></div>`;
+}
+function repMonthHTML(){
+ const [y,m]=date.split("-").map(Number);
+ const last=new Date(y,m,0).getDate();
+ const from=y+"-"+pad(m)+"-01",to=y+"-"+pad(m)+"-"+pad(last);
+ const monthName=new Date(y,m-1,1).toLocaleDateString("ar-AE",{month:"long",year:"numeric",numberingSystem:"latn"});
+ const agg=periodAgg(S.cur,from,to);
+ const stock=stockRows(S.cur,to);
+ const dailys=periodDays(S.cur,from,to).map(k=>{const d=S.days[k];return [k.split("|")[1],sum(d.labor),d.weather,(d.min||[]).length+(d.mout||[]).length?1:0]});
+ return `<div class="rep">${repTop("الملخص الشهري",monthName)}
+ <div class="muted">أيام مسجلة: ${agg.days} · إجمالي العمالة: ${agg.labTot} (عامل × يوم) · متوسط العمالة اليومي: ${agg.days?Math.round(agg.labTot/agg.days):0}</div>
+ <h4>العمالة خلال الشهر</h4>${labTable(agg.lab,agg.labTot)}
+ ${matTable(agg.min,"المواد الواردة خلال الشهر")}
+ ${matTable(agg.mout,"المواد المنصرفة خلال الشهر")}
+ ${stock.length?`<h4>رصيد المخزون في نهاية الشهر</h4><table><tr><th>المادة</th><th>الرصيد</th></tr>${stock.map(r=>`<tr><td>${esc(r[0])}</td><td class="num" style="color:${r[3]<0?"var(--bad)":"inherit"}">${fmtQ(r[3])} ${esc(unitOf(r[0]))}</td></tr>`).join("")}</table>`:""}
+ <h4>الأيام المسجلة</h4>${dailys.length?`<table><tr><th>التاريخ</th><th>العمالة</th><th>الطقس</th><th>حركة مواد</th></tr>${dailys.map(r=>`<tr><td>${fmtDateShort(r[0])}</td><td class="num">${r[1]}</td><td>${esc(r[2])}</td><td class="num">${r[3]?"✓":"—"}</td></tr>`).join("")}</table>`:`<div class="muted">—</div>`}
+ ${agg.issues.length?`<h4>ملاحظات ومعوقات</h4><table><tr><th>اليوم</th><th>الملاحظة</th></tr>${agg.issues.map(w=>`<tr><td style="white-space:nowrap">${fmtDateShort(w[0])}</td><td>${esc(w[1])}</td></tr>`).join("")}</table>`:""}
+ <div class="muted" style="margin-top:12px;font-size:12px">أُصدر من تطبيق يومية الموقع</div></div>`;
+}
+function reportText(){
+ const p=proj();
+ if(repType=="day"){const d=day();
+  let t=`📋 *التقرير اليومي*\n`+(S.co?S.co+"\n":"")+`*المشروع:* ${p.name}\n*التاريخ:* ${fmtDate(date)}\n*الطقس:* ${d.weather}\n`;
+  const lab=S.trades.filter(n=>d.labor[n]>0);
+  t+=`\n*العمالة (${sum(d.labor)}):*\n`+(lab.length?lab.map(n=>`• ${n}: ${d.labor[n]}`).join("\n"):"لا يوجد")+"\n";
+  if(d.min.length)t+=`\n*المواد الواردة:*\n`+d.min.map(e=>`• ${e.name}: ${fmtQ(e.qty)} ${unitOf(e.name)}`).join("\n")+"\n";
+  if(d.mout.length)t+=`\n*المواد المنصرفة:*\n`+d.mout.map(e=>`• ${e.name}: ${fmtQ(e.qty)} ${unitOf(e.name)}`).join("\n")+"\n";
+  if(d.work)t+=`\n*الأعمال:* ${d.work}\n`;
+  if(d.issues)t+=`*ملاحظات:* ${d.issues}\n`;
+  return t;
+ }
+ const isW=repType=="week";
+ let from,to,title;
+ if(isW){from=shiftDate(date,-6);to=date;title="الملخص الأسبوعي"}
+ else{const [y,m]=date.split("-").map(Number);from=y+"-"+pad(m)+"-01";to=y+"-"+pad(m)+"-"+pad(new Date(y,m,0).getDate());title="الملخص الشهري"}
+ const agg=periodAgg(S.cur,from,to);
+ let t=`📊 *${title}*\n`+(S.co?S.co+"\n":"")+`*المشروع:* ${p.name}\n*الفترة:* ${fmtDateShort(from)} — ${fmtDate(to)}\n*أيام مسجلة:* ${agg.days} · *إجمالي العمالة:* ${agg.labTot} عامل×يوم\n`;
+ const ks=Object.keys(agg.lab);
+ if(ks.length)t+=`\n*العمالة:*\n`+ks.map(n=>`• ${n}: ${agg.lab[n]}`).join("\n")+"\n";
+ const mk=Object.keys(agg.min);
+ if(mk.length)t+=`\n*المواد الواردة:*\n`+mk.map(n=>`• ${n}: ${fmtQ(agg.min[n])} ${unitOf(n)}`).join("\n")+"\n";
+ const ok=Object.keys(agg.mout);
+ if(ok.length)t+=`\n*المواد المنصرفة:*\n`+ok.map(n=>`• ${n}: ${fmtQ(agg.mout[n])} ${unitOf(n)}`).join("\n")+"\n";
+ if(agg.issues.length)t+=`\n*معوقات:*\n`+agg.issues.map(w=>`• ${fmtDateShort(w[0])}: ${w[1]}`).join("\n")+"\n";
+ return t;
+}
+async function shareText(){const t=reportText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name=="AbortError")return}}
+ try{await navigator.clipboard.writeText(t);toast("لا يوجد مشاركة — تم النسخ ✓")}catch(e){toast("تعذّرت المشاركة")}}
+async function copyText(){try{await navigator.clipboard.writeText(reportText());toast("تم النسخ ✓")}catch(e){toast("تعذّر النسخ")}}
+
+function rHist(a){
+ const ks=Object.keys(S.days).filter(k=>k.split("|")[0]==S.cur).sort().reverse();
+ a.innerHTML=`<div class="card">${projSelect()}</div>
+ <div class="card"><h2>🗂️ سجل ${esc(proj().name)}</h2>${ks.length?ks.map(k=>{const dt=k.split("|")[1],x=S.days[k];return `<div class="hist"><div><b>${dt}</b><div class="muted">عمالة ${sum(x.labor)} · مواد ${(x.min||[]).length+(x.mout||[]).length} حركة · صور ${(x.photos||[]).length}</div></div><div><button class="btn sm" onclick="date='${dt}';repType='day';nav('report')">فتح</button> <button class="btn sm s" onclick="date='${dt}';nav('today')">تعديل</button></div></div>`}).join(""):`<div class="empty">لا توجد تقارير بعد</div>`}</div>`;
+}
+
+function rSet(a){
+ a.innerHTML=`<div class="card"><h2>🏢 بيانات عامة</h2>
+ <label>اسم الشركة (يظهر في التقرير)</label><input id="co" value="${esc(S.co)}" placeholder="مثال: مؤسسة النور للمقاولات">
+ <label>مُعدّ التقرير</label><input id="by" value="${esc(S.by)}" placeholder="اسمك">
+ <button class="btn sm" onclick="S.co=$('#co').value.trim();S.by=$('#by').value.trim();save();toast('تم الحفظ ✓')">حفظ</button></div>
+ <div class="card"><h2>🏗️ المشاريع</h2>
+ ${S.projects.map((p,i)=>`<div class="item"><span class="n">${esc(p.name)}${p.client?` <span class="muted">— ${esc(p.client)}</span>`:""}</span><button class="btn sm r" onclick="delProj(${i})">حذف</button></div>`).join("")}
+ <label>مشروع جديد</label><input id="np" placeholder="اسم المشروع">
+ <label>العميل</label><input id="nc" placeholder="اسم العميل">
+ <button class="btn sm" onclick="addProj()">إضافة المشروع</button></div>
+ <div class="card"><h2>👷 المهن</h2><textarea id="tr">${S.trades.join("\n")}</textarea>
+ <h2 style="margin-top:10px">🧱 المواد ووحداتها</h2><div class="muted">سطر لكل مادة بالشكل: اسم المادة | الوحدة</div>
+ <textarea id="mt" style="min-height:120px">${S.mats.map(m=>m.name+" | "+m.unit).join("\n")}</textarea>
+ <button class="btn sm" onclick="saveLists()">حفظ القوائم</button></div>
+ <div class="card"><h2>💾 النسخ الاحتياطي</h2>
+ <button class="btn sm s" onclick="exportJ()">تصدير نسخة احتياطية (JSON)</button>
+ <label style="margin-top:8px">استيراد نسخة</label><input type="file" accept="application/json" onchange="importJ(this.files[0]);this.value=''">
+ <div class="muted" style="margin-top:8px">كل البيانات محفوظة على جهازك فقط. التطبيق يعمل بدون إنترنت بعد أول فتح.</div></div>
+ <div class="card"><h2>🧪 البيانات التجريبية</h2>
+ ${S.demo?`<div class="muted">المعروض الآن بيانات وهمية للتجربة.</div>`:`<div class="muted">يمكنك تحميل بيانات وهمية لاستعراض التقارير.</div>`}
+ <button class="btn sm s" onclick="if(confirm('سيتم استبدال البيانات الحالية ببيانات تجريبية. متابعة؟')){makeDemo();render();toast('تم تحميل البيانات التجريبية ✓')}">تحميل بيانات تجريبية</button>
+ <button class="btn sm r" onclick="if(confirm('سيتم مسح كل البيانات نهائيًا. متابعة؟')){localStorage.removeItem(KEY);load();render();toast('تم المسح')}">مسح كل البيانات</button></div>`;
+}
+function addProj(){const v=$("#np").value.trim();if(!v)return toast("اكتب اسم المشروع");const id="p"+Date.now();S.projects.push({id,name:v,client:$("#nc").value.trim()});S.cur=id;save();render();toast("تمت الإضافة")}
+function delProj(i){const p=S.projects[i];if(!confirm(`حذف «${p.name}» وكل سجلاته؟`))return;S.projects.splice(i,1);Object.keys(S.days).forEach(k=>{if(k.split("|")[0]==p.id)delete S.days[k]});if(S.cur==p.id)S.cur=S.projects[0]?S.projects[0].id:"";save();render()}
+function saveLists(){const f=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);S.trades=f($("#tr").value);
+ S.mats=f($("#mt").value).map(l=>{const [n,u]=l.split("|").map(x=>x.trim());return {name:n||"",unit:u||"وحدة"}}).filter(m=>m.name);
+ save();toast("تم الحفظ ✓")}
+function exportJ(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="yawmiyya2-backup-"+todayStr()+".json";a.click()}
+function importJ(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.projects)throw 0;if(!confirm("سيتم استبدال البيانات الحالية. متابعة؟"))return;S=o;save();render();toast("تم الاستيراد ✓")}catch(e){toast("ملف غير صالح")}};r.readAsText(f)}
+function netb(){$("#net").textContent=navigator.onLine?"":"بدون إنترنت ✓"}
+
+load();
+if(!S.projects.length && !localStorage.getItem(KEY+"_seen")){makeDemo();localStorage.setItem(KEY+"_seen","1")}
+netb();addEventListener("online",netb);addEventListener("offline",netb);
+nav("today");
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
